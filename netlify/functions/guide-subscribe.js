@@ -32,13 +32,14 @@ exports.handler = async (event) => {
   const name = String(body.name || '').trim();
   const email = String(body.email || '').trim();
   const business = String(body.business || '').trim();
+  const website = String(body.website || '').trim();
   const phone = String(body.phone || '').trim();
   const interest = String(body.interest || '').trim();
 
-  if (name.length < 2 || !/.+@.+\..+/.test(email)) {
+  if (name.length < 2 || business.length < 2 || !/.+@.+\..+/.test(email)) {
     return {
       statusCode: 400,
-      body: JSON.stringify({ error: 'Name and a valid email are required' })
+      body: JSON.stringify({ error: 'Name, business name, and a valid email are required' })
     };
   }
 
@@ -46,6 +47,7 @@ exports.handler = async (event) => {
     name,
     email,
     business,
+    website,
     phone,
     interest,
     exp: Date.now() + 48 * 60 * 60 * 1000

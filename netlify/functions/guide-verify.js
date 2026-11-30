@@ -102,6 +102,7 @@ exports.handler = async (event) => {
         `Name: ${lead.name}`,
         `Email: ${lead.email}`,
         `Business: ${lead.business || '(not given)'}`,
+        `Website: ${lead.website || '(none)'}`,
         `Phone: ${lead.phone || '(not given)'}`,
         `What brought them here: ${lead.interest || '(not given)'}`,
         '',

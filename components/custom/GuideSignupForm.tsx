@@ -8,12 +8,13 @@ export default function GuideSignupForm() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [business, setBusiness] = useState("");
+  const [website, setWebsite] = useState("");
   const [phone, setPhone] = useState("");
   const [interest, setInterest] = useState("");
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [errorMsg, setErrorMsg] = useState("");
 
-  const canSubmit = name.trim().length > 1 && /.+@.+\..+/.test(email) && status !== "sending";
+  const canSubmit = name.trim().length > 1 && business.trim().length > 1 && /.+@.+\..+/.test(email) && status !== "sending";
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -24,7 +25,7 @@ export default function GuideSignupForm() {
       const res = await fetch("/api/guide-subscribe", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, email, business, phone, interest }),
+        body: JSON.stringify({ name, email, business, website, phone, interest }),
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(data.error || "Something went wrong. Try again.");
@@ -85,17 +86,33 @@ export default function GuideSignupForm() {
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
           <label htmlFor="guide-business" className={labelCls}>
-            Business (optional)
+            Business name *
           </label>
           <input
             id="guide-business"
             type="text"
+            required
             value={business}
             onChange={(e) => setBusiness(e.target.value)}
             className={inputCls}
             placeholder="Practice or company"
           />
         </div>
+        <div>
+          <label htmlFor="guide-website" className={labelCls}>
+            Website (optional)
+          </label>
+          <input
+            id="guide-website"
+            type="text"
+            value={website}
+            onChange={(e) => setWebsite(e.target.value)}
+            className={inputCls}
+            placeholder="No website? Leave it blank"
+          />
+        </div>
+      </div>
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
           <label htmlFor="guide-phone" className={labelCls}>
             Phone (optional)

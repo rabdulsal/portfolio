@@ -30,6 +30,7 @@ export default function DiscoveryForm() {
     email: '',
     practice: '',
     type: PRACTICE_TYPES[0],
+    website: '',
     phone: '',
     message: '',
   });
@@ -44,6 +45,7 @@ export default function DiscoveryForm() {
     setError('');
     const message = [
       `Practice: ${form.practice || '(not given)'} (${form.type})`,
+      `Website: ${form.website || '(none)'}`,
       `Phone: ${form.phone || '(not given)'}`,
       '',
       form.message || 'No message provided',
@@ -72,8 +74,9 @@ export default function DiscoveryForm() {
           Thank you. Now pick a time.
         </h3>
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-          Thirty minutes, on Google Meet. Tell me about your situation and
-          we will find the first step for your back office.
+          Thirty minutes, on Google Meet. Before we meet, I will run your
+          free Web Presence Assessment, so we start with how your business
+          shows up on Google and in AI answers.
         </p>
         <div className="mt-5 overflow-hidden rounded-xl border border-foreground/10">
           <iframe
@@ -125,6 +128,7 @@ export default function DiscoveryForm() {
           </label>
           <input
             id="df-practice"
+            required
             value={form.practice}
             onChange={(e) => update('practice', e.target.value)}
             className={inputClass}
@@ -149,18 +153,32 @@ export default function DiscoveryForm() {
           </select>
         </div>
       </div>
-      <div>
-        <label htmlFor="df-phone" className={labelClass}>
-          Phone (optional)
-        </label>
-        <input
-          id="df-phone"
-          type="tel"
-          value={form.phone}
-          onChange={(e) => update('phone', e.target.value)}
-          className={inputClass}
-          placeholder="(215) 555-0100"
-        />
+      <div className="grid gap-4 sm:grid-cols-2">
+        <div>
+          <label htmlFor="df-website" className={labelClass}>
+            Website (optional)
+          </label>
+          <input
+            id="df-website"
+            value={form.website}
+            onChange={(e) => update('website', e.target.value)}
+            className={inputClass}
+            placeholder="No website? Leave it blank"
+          />
+        </div>
+        <div>
+          <label htmlFor="df-phone" className={labelClass}>
+            Phone (optional)
+          </label>
+          <input
+            id="df-phone"
+            type="tel"
+            value={form.phone}
+            onChange={(e) => update('phone', e.target.value)}
+            className={inputClass}
+            placeholder="(215) 555-0100"
+          />
+        </div>
       </div>
       <div>
         <label htmlFor="df-message" className={labelClass}>

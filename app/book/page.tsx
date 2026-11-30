@@ -22,7 +22,7 @@ const STEPS = [
     image: "/images/book-step-talk.jpg",
     alt: "A conversation across the desk in a small law office",
     title: "Talk",
-    body: "We meet on Google Meet for a free 30-minute discovery call. Bring your questions and your numbers. You get direct answers, including when I am the wrong person for the work.",
+    body: "We meet on Google Meet for a free 30-minute discovery call. Before we meet, I run your free Web Presence Assessment, so we start with your results: your SEO, your AEO, and the gaps between you and the call.",
   },
   {
     n: "3",
@@ -40,7 +40,7 @@ const FAQS = [
   },
   {
     q: "What does the discovery call cover?",
-    a: "Your questions, pressure-tested: a scheduling problem, a payments headache, an AI idea, a vendor claim you want checked. You leave with clear next steps, in writing.",
+    a: "We start with your free Web Presence Assessment: how you show up on Google and in AI answers, and what is costing you calls. Then your questions, pressure-tested. You leave with clear next steps, in writing.",
   },
   {
     q: "How do projects start?",
@@ -191,8 +191,10 @@ export default function BookPage() {
               </h2>
               <p className="mt-4 leading-relaxed text-muted-foreground">
                 Ready to talk? Tell me a little about your practice, then pick
-                a time that suits you. No charge and no pitch, just a
-                conversation about your situation.
+                a time that suits you. Before we meet, I run a free Web
+                Presence Assessment on your business: how you show up on
+                Google, and what AI says when customers ask. We start the call
+                with your results. No charge and no pitch.
               </p>
               <DiscoveryForm />
             </div>
@@ -202,17 +204,17 @@ export default function BookPage() {
               {/* Back sheet: the inside page */}
               <div className="absolute top-0 right-0 bottom-0 my-auto flex h-[300px] w-[64%] rotate-[7deg] flex-col rounded-md border border-black/10 bg-[#fffdf8] p-4 text-neutral-800 shadow-2xl md:h-[340px]">
                 <p className="font-mono text-[9px] tracking-widest text-neutral-500 uppercase">
-                  Inside the guide
+                  What gets checked
                 </p>
                 <p className="mt-1.5 font-display text-sm font-bold">
-                  The loop that gets you named
+                  Your SEO + AEO check
                 </p>
                 <div className="mt-3 space-y-2">
                   {[
-                    "Complete the profile",
-                    "Earn reviews on a rhythm",
-                    "Fix your citations",
-                    "Make booking one tap",
+                    "What AI says about you",
+                    "Your Google profile and reviews",
+                    "How search reads your website",
+                    "Whether booking is one tap",
                   ].map((title) => (
                     <div key={title} className="flex items-center gap-2">
                       <span className="flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded-[3px] bg-orange text-[9px] font-bold text-white">
@@ -238,14 +240,14 @@ export default function BookPage() {
               {/* Front sheet: the title page */}
               <div className="absolute top-0 bottom-0 left-0 my-auto flex h-[320px] w-[64%] rotate-[-6deg] flex-col rounded-md border border-black/10 bg-[#fffdf8] p-4 text-neutral-800 shadow-2xl md:h-[365px]">
                 <p className="font-mono text-[9px] tracking-widest text-orange uppercase">
-                  Rashad Media · Free guide
+                  Free Web Presence Assessment
                 </p>
                 <p className="mt-2 font-display text-[22px] leading-tight font-bold">
-                  When Customers Ask AI
+                  Web Presence Assessment
                 </p>
                 <p className="mt-1.5 text-[11px] leading-snug text-neutral-600">
-                  How to get AI to name your business when customers ask. The
-                  names it gives get the calls.
+                  How your business shows up on Google, and what AI says when
+                  customers ask. Your SEO and AEO, checked together.
                 </p>
                 <div className="mt-3 flex items-center gap-1.5 rounded-full border border-neutral-300 px-3 py-1.5">
                   <span className="text-[10px] text-neutral-700">
