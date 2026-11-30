@@ -70,8 +70,9 @@ export default function ProjectCarousel({ projects }: { projects: Project[] }) {
               alt={p.name}
               className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.02]"
             />
-            {/* Bottom gradient for readability */}
-            <div className="absolute inset-0 bg-gradient-to-t from-background/60 via-transparent to-transparent pointer-events-none" />
+            {/* Bottom gradient for readability — kept low and soft so it
+                does not wash up the image in light mode */}
+            <div className="absolute inset-x-0 bottom-0 h-1/4 bg-gradient-to-t from-background/35 via-background/10 to-transparent pointer-events-none" />
 
             {/* Featured badge */}
             {p.highlight && (

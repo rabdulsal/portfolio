@@ -3,7 +3,7 @@ export default function BlogHero() {
     <section className="relative overflow-hidden border-b border-[hsl(var(--border-subtle))]">
       <div className="dot-grid" />
       <div className="grain-overlay" />
-      <div className="relative z-10 max-w-5xl mx-auto px-6 py-14 md:py-24 grid md:grid-cols-2 gap-10 items-center">
+      <div className="relative z-10 max-w-6xl mx-auto px-6 py-14 md:py-24 grid md:grid-cols-2 gap-10 items-center">
         <div>
           <p className="font-mono text-xs tracking-widest uppercase text-orange mb-3">Blog</p>
           <h1 className="font-display text-3xl md:text-5xl font-semibold leading-tight text-white">

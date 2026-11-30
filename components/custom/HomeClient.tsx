@@ -4,9 +4,6 @@ import { motion } from "framer-motion";
 import { Github, Linkedin, Mail, ArrowDown } from "lucide-react";
 
 import CredentialStrip from "@/components/custom/CredentialStrip";
-import StatCounter from "@/components/custom/StatCounter";
-import BentoWork from "@/components/custom/BentoWork";
-import PublicationCard from "@/components/custom/PublicationCard";
 import ProjectCarousel from "@/components/custom/ProjectCarousel";
 import PrepRallyShowcase from "@/components/custom/PrepRallyShowcase";
 import SiteNav from "@/components/custom/SiteNav";
@@ -14,24 +11,6 @@ import SiteNav from "@/components/custom/SiteNav";
 // ── Data ──────────────────────────────────────────────────────────────────────
 
 const PROJECTS = [
-  {
-    name: "PrepRally",
-    description:
-      "AI interview-coaching app, live on the App Store — ask a real question out loud, answer out loud, and get graded on content, pace, filler words, and STAR structure, with a spoken summary. Built and shipped solo, end to end.",
-    tags: ["React Native", "Expo", "Deepgram", "Claude", "OpenAI", "Supabase"],
-    url: "https://apps.apple.com/us/app/preprally-interview-practice/id6789340716",
-    image: "/screenshots/preprally-banner.png",
-    highlight: true,
-  },
-  {
-    name: "appstore-release-mcp",
-    description:
-      "Open-source MCP server that lets AI agents run end-to-end App Store releases — uploading icons, filling privacy settings, and driving TestFlight submission. Published to npm and the official MCP Registry.",
-    tags: ["TypeScript", "MCP", "Node.js", "App Store Connect API", "npm"],
-    url: "https://github.com/rabdulsal/appstore-release-mcp",
-    image: "/screenshots/appstore-mcp-banner.png",
-    highlight: false,
-  },
   {
     name: "BossMan",
     description:
@@ -42,57 +21,69 @@ const PROJECTS = [
     highlight: false,
   },
   {
-    name: "Relay",
+    name: "Brightpath Dental",
     description:
-      "Shared task board for AI agents — MCP-native REST API, Mac menu bar client, and real-time task visibility across agent sessions. No SDK required.",
-    tags: ["TypeScript", "Fastify", "SQLite", "Swift", "SwiftUI", "MCP"],
-    url: "https://tryrelayapp.com",
-    image: "/screenshots/relay.png",
+      "Concept website for a dental practice, built by Rashad Media: online booking, services and pricing up front, and patient support that answers before the phone rings.",
+    tags: ["Concept", "Web Design", "Online Booking", "Dental"],
+    url: "/web-design-for-dentists",
+    image: "/screenshots/brightpath-dental.jpg",
     highlight: false,
   },
   {
-    name: "Desk Agent",
+    name: "Aurelia Med Spa",
     description:
-      "AI-powered customer communications platform — voice scheduling, chatbot intake, and automated SMS/email for SMBs. Built on Vapi.ai and Twilio.",
-    tags: ["React", "TypeScript", "Node.js", "Vapi.ai", "Twilio", "Supabase"],
-    url: "https://deskagent.co",
-    image: "/screenshots/deskagent.png",
+      "Concept website for a med spa, built by Rashad Media: treatment booking that carries your pick into the form, memberships, and aftercare support.",
+    tags: ["Concept", "Web Design", "Online Booking", "Med Spa"],
+    url: "/web-design-for-med-spas",
+    image: "/screenshots/aurelia-med-spa.jpg",
+    highlight: false,
+  },
+  {
+    name: "Lin Law",
+    description:
+      "Concept website for a solo law practice, built by Rashad Media: fees up front, a wills-versus-trusts guide, and consultation booking that confirms itself.",
+    tags: ["Concept", "Web Design", "Online Booking", "Law"],
+    url: "/web-design-for-attorneys",
+    image: "/screenshots/lin-law.jpg",
+    highlight: false,
+  },
+  {
+    name: "Juniper Grove Counseling",
+    description:
+      "Concept website for a therapy practice, built by Rashad Media: calm online booking with intake built in, first-visit answers, and resources for clients.",
+    tags: ["Concept", "Web Design", "Online Booking", "Therapy"],
+    url: "/web-design-for-therapists",
+    image: "/screenshots/juniper-grove.jpg",
+    highlight: false,
+  },
+  {
+    name: "Align Chiropractic",
+    description:
+      "Concept website for a chiropractic practice, built by Rashad Media: services and prices before booking, a new patient guide, and booking in thirty seconds.",
+    tags: ["Concept", "Web Design", "Online Booking", "Chiropractic"],
+    url: "/web-design-for-chiropractors",
+    image: "/screenshots/align-chiropractic.jpg",
     highlight: false,
   },
 ];
 
-const SKILLS: { domain: string; items: string[] }[] = [
+const HELP_AREAS = [
   {
-    domain: "iOS / Mobile",
-    items: ["Swift", "SwiftUI", "UIKit", "WatchKit", "Xcode", "CoreData", "NFC"],
+    title: "Web design",
+    image: "/images/home-help-web.jpg",
+    body: "A website customers can find, with services and prices up front and booking wired in. Built, deployed, and kept secure and fast, so you never have to touch the machinery.",
   },
   {
-    domain: "AI / Machine Learning",
-    items: ["CoreML", "TensorFlow", "PyTorch", "Vision", "OpenAI", "Claude / Anthropic"],
+    title: "AI consulting",
+    image: "/images/home-help-ai.jpg",
+    body: "AI wired into the work you already do: scheduling, payments, follow-ups, the inbox. Bring the report or the spreadsheet that eats your afternoon. I map the right tools to it, set them up, and build the custom piece when the shelf runs out.",
   },
   {
-    domain: "Automation / DevOps",
-    items: ["Fastlane", "Azure DevOps", "Power Automate", "GitHub Actions", "Python"],
-  },
-  {
-    domain: "Web / Full-Stack",
-    items: ["React", "TypeScript", "Node.js", "Next.js", "PostgreSQL", "Supabase"],
+    title: "Search optimization",
+    image: "/images/home-help-search.jpg",
+    body: "Get found on Google, and get named when customers ask AI. I audit how your business shows up in both, fix what is wrong, and keep it right as the answers change.",
   },
 ];
-
-// ── Section label component ───────────────────────────────────────────────────
-
-function SectionLabel({ number, label }: { number: string; label: string }) {
-  return (
-    <div className="flex items-center gap-3 mb-10">
-      <span className="font-mono text-xs text-orange tracking-widest">{number}</span>
-      <span className="h-px w-8 bg-orange/40" />
-      <span className="font-mono text-xs text-muted-foreground tracking-widest uppercase">
-        {label}
-      </span>
-    </div>
-  );
-}
 
 // ── Main page ─────────────────────────────────────────────────────────────────
 
@@ -131,7 +122,7 @@ export default function HomeClient({ latestPost }: { latestPost?: LatestPost | n
               {/* Section label */}
               <div className="flex items-center gap-3">
                 <span className="font-mono text-[10px] tracking-widest text-muted-foreground">
-                  iOS · AI AGENTS · SECURITY
+                  AI CONSULTING · WEB DESIGN · SEARCH OPTIMIZATION
                 </span>
               </div>
 
@@ -157,7 +148,7 @@ export default function HomeClient({ latestPost }: { latestPost?: LatestPost | n
               >
                 <span className="h-px w-6 bg-orange" />
                 <span className="font-mono text-xs text-orange tracking-[0.2em] uppercase">
-                  Staff iOS Engineer + AI Automation
+                  Founder · Builder · Neighbor
                 </span>
               </motion.div>
 
@@ -168,7 +159,7 @@ export default function HomeClient({ latestPost }: { latestPost?: LatestPost | n
                 transition={{ duration: 0.5, delay: 0.5 }}
                 className="text-muted-foreground text-base max-w-md leading-relaxed"
               >
-                10 years building enterprise iOS at scale. CIO 100 Award winner.
+                A decade building enterprise-grade software. CIO 100 Award winner.
                 Published AI researcher. Founder at{" "}
                 <span className="text-white">Salaam Solutions LLC</span>.
               </motion.p>
@@ -181,7 +172,7 @@ export default function HomeClient({ latestPost }: { latestPost?: LatestPost | n
                 className="flex flex-wrap items-center gap-3 pt-2"
               >
                 <a
-                  href="#work"
+                  href="#projects"
                   className="inline-flex items-center gap-2 bg-orange text-background font-mono text-xs font-bold px-5 py-2.5 rounded-lg tracking-wide hover:bg-orange/90 transition-colors"
                 >
                   View My Work
@@ -258,67 +249,45 @@ export default function HomeClient({ latestPost }: { latestPost?: LatestPost | n
         <CredentialStrip />
       </div>
 
-      {/* ── Stats ─────────────────────────────────────────────────────── */}
-      <section className="py-20 border-b border-[hsl(var(--border-subtle))]">
+      {/* ── What I do ──────────────────────────────────────────── */}
+      <section id="help" className="py-24 border-t border-[hsl(var(--border-subtle))]">
         <div className="max-w-6xl mx-auto px-6">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-10 md:gap-0 md:divide-x md:divide-[hsl(var(--border-subtle))]">
-            {[
-              { value: "10+", label: "Years iOS",     sublabel: "Enterprise + Mobile" },
-              { value: "3",   label: "Platforms",     sublabel: "Built at scale" },
-              { value: "1",   label: "Award",         sublabel: "Penn Medicine CIO 100" },
-              { value: "1",   label: "Publication",   sublabel: "JCO · Peer-reviewed" },
-            ].map((s) => (
-              <div key={s.label} className="md:px-10 first:pl-0 last:pr-0">
-                <StatCounter value={s.value} label={s.label} sublabel={s.sublabel} />
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-80px" }}
+            transition={{ duration: 0.5 }}
+          >
+            <h2 className="font-display font-bold text-4xl md:text-5xl text-white mb-10 leading-tight">
+              What I
+              <br />
+              <span className="text-orange">do.</span>
+            </h2>
+          </motion.div>
+
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {HELP_AREAS.map((area) => (
+              <div
+                key={area.title}
+                className="bento-card bg-[hsl(var(--surface))] rounded-xl overflow-hidden"
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={area.image}
+                  alt=""
+                  className="h-44 w-full object-cover"
+                />
+                <div className="p-6">
+                  <h3 className="font-display text-lg font-semibold text-white">
+                    {area.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                    {area.body}
+                  </p>
+                </div>
               </div>
             ))}
           </div>
-        </div>
-      </section>
-
-      {/* ── Work ──────────────────────────────────────────────────────── */}
-      <section id="work" className="py-24">
-        <div className="max-w-6xl mx-auto px-6">
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.5 }}
-          >
-            <SectionLabel number="01" label="Work" />
-            <h2 className="font-display font-bold text-4xl md:text-5xl text-white mb-3 leading-tight">
-              Where I've
-              <br />
-              <span className="text-orange">built.</span>
-            </h2>
-            <p className="text-muted-foreground mb-10 max-w-lg">
-              Enterprise-scale iOS across healthcare, logistics, finance — and founding a SaaS company on the side.
-            </p>
-          </motion.div>
-          <BentoWork />
-        </div>
-      </section>
-
-      {/* ── Research ──────────────────────────────────────────────────── */}
-      <section id="research" className="py-24 border-t border-[hsl(var(--border-subtle))]">
-        <div className="max-w-6xl mx-auto px-6">
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.5 }}
-          >
-            <SectionLabel number="02" label="Research" />
-            <h2 className="font-display font-bold text-4xl md:text-5xl text-white mb-3 leading-tight">
-              Published
-              <br />
-              <span className="text-orange">researcher.</span>
-            </h2>
-            <p className="text-muted-foreground mb-10 max-w-lg">
-              Co-authored peer-reviewed research at the intersection of mobile engineering and clinical AI.
-            </p>
-          </motion.div>
-          <PublicationCard />
         </div>
       </section>
 
@@ -331,20 +300,21 @@ export default function HomeClient({ latestPost }: { latestPost?: LatestPost | n
             viewport={{ once: true, margin: "-80px" }}
             transition={{ duration: 0.5 }}
           >
-            <SectionLabel number="03" label="Projects" />
             <h2 className="font-display font-bold text-4xl md:text-5xl text-white mb-3 leading-tight">
               Selected
               <br />
               <span className="text-orange">work.</span>
             </h2>
             <p className="text-muted-foreground mb-10 max-w-lg">
-              From on-device AI to full-stack SaaS — products that ship and run in production.
+              Live products in the real world, and concept sites that show what your practice could have.
             </p>
           </motion.div>
 
-          <PrepRallyShowcase />
-
           <ProjectCarousel projects={PROJECTS} />
+
+          <div className="mt-8">
+            <PrepRallyShowcase />
+          </div>
         </div>
       </section>
 
@@ -358,14 +328,13 @@ export default function HomeClient({ latestPost }: { latestPost?: LatestPost | n
               viewport={{ once: true, margin: "-80px" }}
               transition={{ duration: 0.5 }}
             >
-              <SectionLabel number="04" label="Writing" />
-              <h2 className="font-display font-bold text-4xl md:text-5xl text-white mb-3 leading-tight">
+                <h2 className="font-display font-bold text-4xl md:text-5xl text-white mb-3 leading-tight">
                 Latest
                 <br />
                 <span className="text-orange">writing.</span>
               </h2>
               <p className="text-muted-foreground mb-10 max-w-lg">
-                Agentic engineering and security: what broke, why, and what to check on Monday.
+                Plain-English writing for practice owners: getting found, getting booked, getting paid, and the bigger AI stories when they count.
               </p>
             </motion.div>
 
@@ -412,48 +381,6 @@ export default function HomeClient({ latestPost }: { latestPost?: LatestPost | n
         </section>
       )}
 
-      {/* ── Skills ────────────────────────────────────────────────────── */}
-      <section id="skills" className="py-24 border-t border-[hsl(var(--border-subtle))]">
-        <div className="max-w-6xl mx-auto px-6">
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.5 }}
-          >
-            <SectionLabel number={latestPost ? "05" : "04"} label="Skills" />
-            <h2 className="font-display font-bold text-4xl md:text-5xl text-white mb-10 leading-tight">
-              The stack.
-            </h2>
-          </motion.div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {SKILLS.map((domain, i) => (
-              <motion.div
-                key={domain.domain}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: i * 0.07 }}
-                className="bento-card bg-[hsl(var(--surface))] rounded-xl p-5"
-              >
-                <div className="font-mono text-[10px] text-orange tracking-widest uppercase mb-4">
-                  {domain.domain}
-                </div>
-                <ul className="space-y-2">
-                  {domain.items.map((item) => (
-                    <li key={item} className="flex items-center gap-2 text-sm text-muted-foreground">
-                      <span className="w-1 h-1 rounded-full bg-orange/50 shrink-0" />
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* ── Contact ───────────────────────────────────────────────────── */}
       <section id="contact" className="py-24 border-t border-[hsl(var(--border-subtle))]">
         <div className="max-w-6xl mx-auto px-6">
@@ -463,14 +390,55 @@ export default function HomeClient({ latestPost }: { latestPost?: LatestPost | n
             viewport={{ once: true, margin: "-80px" }}
             transition={{ duration: 0.5 }}
           >
-            <SectionLabel number={latestPost ? "06" : "05"} label="Contact" />
-            <h2 className="font-display font-bold text-4xl md:text-5xl text-white mb-3 leading-tight">
-              Let's talk.
+            <h2 className="font-display font-bold text-4xl md:text-5xl text-white mb-10 leading-tight">
+              Let's
+              <br />
+              <span className="text-orange">talk.</span>
             </h2>
-            <p className="text-muted-foreground mb-10 max-w-xl">
-              If your business runs on systems like the ones in these posts, and you do not have someone whose job is to think about how they fail, I do that work on a fractional basis. Security reviews, incident readiness, and the boring controls that keep a bad day from becoming a bad quarter.
-            </p>
           </motion.div>
+
+          <div className="bento-card bg-[hsl(var(--surface))] rounded-xl p-6 md:p-8 mb-10">
+            <div className="grid items-start gap-8 md:grid-cols-[auto_1fr]">
+              <div className="flex flex-col items-center md:items-start">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/images/about-headshot-bw.webp"
+                  alt="Rashad Salaam"
+                  className="h-44 w-44 rounded-full border border-white/10 object-cover md:h-52 md:w-52"
+                />
+                <p className="mt-4 text-center text-sm italic text-muted-foreground md:text-left">
+                  Founder · Builder · Neighbor
+                </p>
+              </div>
+              <div className="space-y-4 leading-relaxed text-muted-foreground">
+                <p>
+                  My name is Rashad Salaam. I am a proud father, software
+                  developer, and health enthusiast. I've been in the
+                  software industry for well over a decade now, with
+                  experience building enterprise-grade technology for
+                  healthcare firms, logistics companies, finance, and retail.
+                </p>
+                <p>
+                  I have a deep respect for small businesses. I want to take
+                  the high standards and best practices used by large
+                  institutions to empower Philadelphia and New Jersey area
+                  business owners.
+                </p>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/images/signature.png"
+                  alt="Signature of Rashad Salaam"
+                  className="ml-auto block h-20 w-auto pt-3 dark:hidden"
+                />
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/images/signature-white.png"
+                  alt="Signature of Rashad Salaam"
+                  className="ml-auto hidden h-20 w-auto pt-3 dark:block"
+                />
+              </div>
+            </div>
+          </div>
 
           <div className="flex flex-wrap gap-4 items-center mb-8">
             <a

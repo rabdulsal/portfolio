@@ -93,7 +93,7 @@ export default async function BlogPost({ params }: { params: { slug: string } })
 
   return (
     <BlogShell>
-      <article className="max-w-3xl mx-auto px-6 pt-12">
+      <article className="max-w-6xl mx-auto px-6 pt-12">
         <Link
           href="/blog/"
           className="font-mono text-xs tracking-widest uppercase text-muted-foreground hover:text-white"
@@ -121,7 +121,7 @@ export default async function BlogPost({ params }: { params: { slug: string } })
           />
         )}
 
-        <div className="mt-10">
+        <div className="mt-10 max-w-3xl">
           <Markdown source={post.body} />
         </div>
 

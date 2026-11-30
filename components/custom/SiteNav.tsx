@@ -12,13 +12,10 @@ const LOGO =
 // One nav for the whole site. Section links point at the homepage anchors
 // so they work from every page, not just the homepage.
 const LINKS = [
-  { label: "Work", href: "/#work" },
   { label: "Projects", href: "/#projects" },
   { label: "Blog", href: "/blog/" },
   { label: "Book", href: "/book" },
 ];
-
-const LINKEDIN = "https://www.linkedin.com/in/rashadabdulsalaam/";
 
 function linkClass(active: boolean) {
   return active
@@ -58,14 +55,6 @@ export default function SiteNav({ variant = "sticky" }: { variant?: "sticky" | "
         <Link href="/book" className={`${linkClass(isActive("Book"))} lg:hidden`}>
           Book
         </Link>
-        <a
-          href={LINKEDIN}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="font-mono text-xs text-orange hover:text-orange/80 transition-colors tracking-widest uppercase"
-        >
-          LinkedIn ↗
-        </a>
         <ThemeToggle />
       </div>
     </div>

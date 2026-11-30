@@ -52,33 +52,35 @@ export default function GuideSignupForm() {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
-      <div>
-        <label htmlFor="guide-name" className={labelCls}>
-          Name *
-        </label>
-        <input
-          id="guide-name"
-          type="text"
-          required
-          value={name}
-          onChange={(e) => setName(e.target.value)}
-          className={inputCls}
-          placeholder="Your name"
-        />
-      </div>
-      <div>
-        <label htmlFor="guide-email" className={labelCls}>
-          Email *
-        </label>
-        <input
-          id="guide-email"
-          type="email"
-          required
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          className={inputCls}
-          placeholder="you@yourbusiness.com"
-        />
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <label htmlFor="guide-name" className={labelCls}>
+            Name *
+          </label>
+          <input
+            id="guide-name"
+            type="text"
+            required
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            className={inputCls}
+            placeholder="Your name"
+          />
+        </div>
+        <div>
+          <label htmlFor="guide-email" className={labelCls}>
+            Email *
+          </label>
+          <input
+            id="guide-email"
+            type="email"
+            required
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            className={inputCls}
+            placeholder="you@yourbusiness.com"
+          />
+        </div>
       </div>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>

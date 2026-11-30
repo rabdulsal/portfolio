@@ -1,53 +1,35 @@
 import type { Metadata } from "next";
 import BlogShell from "@/components/custom/BlogShell";
-
-// Rashad's Calendly advisory-hour event (created 2026-11-19).
-// One door: every engagement starts with the paid advisory hour.
-const BOOKING_URL = "https://calendly.com/rashadsalaam/advisory-hour";
-
-const LINKEDIN = "https://linkedin.com/in/rashadabdulsalaam";
-const ADVISORY_PRICE = "$99";
+import DiscoveryForm from "@/components/DiscoveryForm";
+import { WavesBackdrop, Panel } from "@/components/custom/surfaces";
 
 export const metadata: Metadata = {
   title: "Book a call | Rashad Salaam",
   description:
-    "Book a paid advisory hour with Rashad Salaam. Mobile development, AI tooling, and fractional cybersecurity consulting. Every project starts here.",
+    "Book a free 30-minute discovery call with Rashad Salaam. Websites and back-office AI automation for Philadelphia-area dental, med spa, law, and therapy practices.",
 };
-
-const HELP_AREAS = [
-  {
-    title: "Mobile development and architecture",
-    body: "Ten years building production mobile apps, with deep work in Bluetooth and NFC and apps shipped inside regulated healthcare. App reviews, architecture calls, and rescue work on apps that grew past their first design.",
-  },
-  {
-    title: "AI, wired into your actual work",
-    body: "Everyone is telling you to use AI. Nobody is showing you where it fits the work you already do. Bring a real workflow: the Friday report, the inbox, the spreadsheet that eats your afternoon. I map the right tools to it, set them up, and build the custom piece when the shelf runs out. Measured on hours saved, not licenses bought.",
-  },
-  {
-    title: "Fractional cybersecurity",
-    body: "Security reviews, incident readiness, and the boring controls that keep a bad day from becoming a bad quarter. The postmortems on this site show how I think about failure.",
-  },
-  {
-    title: "Getting found when customers ask AI",
-    body: "AI search now answers before your website gets a click. I audit how the models describe your business and fix what they get wrong.",
-  },
-];
 
 const STEPS = [
   {
     n: "1",
-    title: "Book the hour",
-    body: "Every engagement starts here. One paid hour, booked below. It is the only door in, for advice and for projects alike.",
+    image: "/images/book-step-intake.jpg",
+    alt: "The front desk of a small dental practice",
+    title: "Tell me about your practice",
+    body: "Fill out the short form below. It takes two minutes and it means we start the call already knowing your situation.",
   },
   {
     n: "2",
+    image: "/images/book-step-talk.jpg",
+    alt: "A conversation across the desk in a small law office",
     title: "Talk",
-    body: "We meet on GoogleMeet or Zoom. Bring your questions, your system, your numbers. You get direct answers, including when I am the wrong person for the work.",
+    body: "We meet on Google Meet for a free 30-minute discovery call. Bring your questions and your numbers. You get direct answers, including when I am the wrong person for the work.",
   },
   {
     n: "3",
+    image: "/images/book-step-plan.jpg",
+    alt: "A written plan in a notebook on a doctor's office desk",
     title: "Leave with a plan",
-    body: "You get written next steps after the call. If a project makes sense, you get a scoped proposal, and the fee from this hour counts toward it.",
+    body: "You get written next steps after the call. If a project makes sense, you get a scoped proposal with a fixed shape and price before anything begins.",
   },
 ];
 
@@ -57,146 +39,263 @@ const FAQS = [
     a: "I hold a full-time engineering role and take a small number of consulting clients at a time. If my calendar shows no slots, that is the honest answer for this month.",
   },
   {
-    q: "What does the advisory hour cover?",
-    a: "Your questions, pressure-tested: an architecture decision, a security worry, an AI idea, a vendor claim you want checked. You leave with clear next steps, in writing.",
+    q: "What does the discovery call cover?",
+    a: "Your questions, pressure-tested: a scheduling problem, a payments headache, an AI idea, a vendor claim you want checked. You leave with clear next steps, in writing.",
   },
   {
     q: "How do projects start?",
-    a: "With the advisory hour. We use it to scope the work honestly. If there is a fit, you get a written proposal with a fixed shape and price, and the hour fee counts toward the project when you start within 30 days. The price is the bridge: it keeps the advice honest and the project grounded.",
+    a: "With the discovery call. We use it to scope the work honestly. If there is a fit, you get a written proposal with a fixed shape and price, and we agree on scope before anything begins.",
   },
   {
     q: "Do you work remotely?",
-    a: "Yes. Calls run on Zoom and project work runs remote, with Philadelphia-area clients able to meet in person when it helps.",
+    a: "Yes. Calls run on Google Meet and project work runs remote, with Philadelphia-area clients able to meet in person when it helps.",
   },
 ];
 
 export default function BookPage() {
   return (
     <BlogShell>
-      <main className="mx-auto max-w-3xl px-6 pt-12 pb-20">
-        <p className="font-mono text-[11px] tracking-widest uppercase text-orange">
-          Work with me
-        </p>
-        <h1 className="mt-3 font-display text-3xl font-semibold leading-tight text-white md:text-5xl">
-          Every engagement starts with one paid hour
-        </h1>
-        <p className="mt-5 leading-relaxed text-muted-foreground">
-          I am a senior mobile engineer with ten years in production software, a
-          clinical background before that, and a healthcare MBA. I consult on a
-          small number of projects at a time. Advice and projects come through
-          the same door: one paid hour where we find out if the work is real and
-          whether I am the right person for it.
-        </p>
-        <p className="mt-5 leading-relaxed text-muted-foreground">
-          Or the simpler case: everyone is telling you to use AI, and nobody has
-          shown you where it fits the work you already do. Bring the work
-          itself, the report, the inbox, the spreadsheet that eats your
-          afternoon. We start there.
-        </p>
-
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src="/images/book-problem.webp"
-          alt="A business owner late at night, stressed at a laptop covered in reports"
-          className="mt-10 w-full rounded-xl border border-white/10"
-        />
-
-        <section className="mt-12">
-          <h2 className="font-mono text-[11px] tracking-widest uppercase text-muted-foreground">
-            What I help with
-          </h2>
-          <div className="mt-5 grid gap-4 sm:grid-cols-2">
-            {HELP_AREAS.map((area) => (
-              <div
-                key={area.title}
-                className="rounded-xl border border-white/10 p-5"
-              >
-                <h3 className="font-display text-lg font-semibold text-white">
-                  {area.title}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                  {area.body}
-                </p>
-              </div>
-            ))}
+      <WavesBackdrop image="/images/book-arcs.jpg" />
+      <main className="relative z-10 mx-auto max-w-6xl px-6 pt-12 pb-20">
+        <Panel>
+          <div className="flex flex-col gap-8 sm:flex-row sm:items-center sm:gap-10">
+            <div className="flex-1">
+              <h1 className="font-display text-3xl font-semibold leading-tight md:text-5xl">
+                Work with me
+              </h1>
+              <p className="mt-5 leading-relaxed text-muted-foreground">
+                I've spent a decade-plus building web and mobile apps for large
+                enterprises, in healthcare, logistics, and finance, places where
+                the standards are high and the work has to hold up. I
+                bring those same skills to small businesses in the Philadelphia
+                area: dentists, med spas, law practices, and therapy practices.
+                They all wrestle with the same back office problems: scheduling,
+                getting paid, follow-ups. Everyone says to use AI. I make it
+                simple and useful for the way you actually work, and you deal
+                directly with the person building it.
+              </p>
+              <p className="mt-5 font-display text-lg italic leading-relaxed md:text-xl">
+                Sure, you can one-shot prompt a website. But good luck getting
+                it deployed, and keeping it secure and performant. That's why
+                I'm here.
+              </p>
+            </div>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/book-podium-bw.webp"
+              alt="Rashad Salaam speaking, in black and white"
+              className="mx-auto h-44 w-44 shrink-0 rounded-full border border-foreground/10 object-cover sm:mx-0 md:h-52 md:w-52"
+            />
           </div>
-        </section>
+        </Panel>
 
         <section className="mt-12">
-          <h2 className="font-mono text-[11px] tracking-widest uppercase text-muted-foreground">
-            How it works
+          <h2 className="font-display text-4xl font-bold leading-tight md:text-5xl">
+            How it
+            <br />
+            <span className="text-orange">works.</span>
           </h2>
-          <div className="mt-5 grid gap-4 sm:grid-cols-3">
+          <div className="mt-8 grid gap-4 sm:grid-cols-3">
             {STEPS.map((step) => (
               <div
                 key={step.n}
-                className="rounded-xl border border-white/10 p-5"
+                className="overflow-hidden rounded-xl border border-foreground/10 bg-background"
               >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={step.image}
+                  alt={step.alt}
+                  className="h-44 w-full object-cover"
+                />
+                <div className="p-5">
                 <p className="font-display text-2xl font-semibold text-orange">
                   {step.n}
                 </p>
-                <h3 className="mt-2 font-display text-lg font-semibold text-white">
+                <h3 className="mt-2 font-display text-lg font-semibold">
                   {step.title}
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                   {step.body}
                 </p>
+                </div>
               </div>
             ))}
           </div>
-        </section>
-
-        <section className="mt-12 rounded-xl border border-white/10 p-6">
-          <p className="font-mono text-[11px] tracking-widest uppercase text-orange">
-            Advisory · {ADVISORY_PRICE} / hour
+          <p className="mt-5 text-sm leading-relaxed text-muted-foreground">
+            You leave that first call with a plan, and one clear first step
+            for your back office.
           </p>
-          <h2 className="mt-3 font-display text-2xl font-semibold text-white">
-            Book an hour with me
-          </h2>
-          <p className="mt-3 leading-relaxed text-muted-foreground">
-            You have an idea, a system, or a decision you want pressure-tested.
-            Or you bring the work itself, and we find where AI fits it. We spend
-            one hour on your questions. You leave with clear next steps, in
-            writing. Thinking about a project? This hour is where it starts too.
-            If we begin the project within 30 days, this fee counts toward it.
-            The price is the bridge between advice and real work.
-          </p>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/images/book-solution.webp"
-            alt="The same owner, relaxed, reviewing the numbers with an advisor beside him"
-            className="mt-6 w-full rounded-xl border border-white/10"
-          />
-          {BOOKING_URL ? (
-            <div className="mt-6 overflow-hidden rounded-xl border border-white/10">
-              <iframe
-                src={BOOKING_URL}
-                title="Book an advisory hour"
-                className="h-[640px] w-full"
-                loading="lazy"
-              />
-            </div>
-          ) : (
-            <a
-              href={LINKEDIN}
-              className="mt-5 inline-block font-mono text-xs tracking-widest uppercase text-orange hover:text-white"
-            >
-              Reach me on LinkedIn →
-            </a>
-          )}
         </section>
 
         <section className="mt-12">
-          <h2 className="font-mono text-[11px] tracking-widest uppercase text-muted-foreground">
-            Questions
+          <h2 className="font-display text-4xl font-bold leading-tight md:text-5xl">
+            Why
+            <br />
+            <span className="text-orange">me.</span>
           </h2>
-          <div className="mt-5 grid gap-4">
+          <div className="mt-8 overflow-hidden rounded-lg border border-foreground/10 bg-background">
+            <div className="grid md:grid-cols-2">
+              <div className="space-y-4 p-6 leading-relaxed text-foreground/85 md:p-8">
+                <p>
+                  I&apos;m the founder building for Philadelphia and New Jersey
+                  communities. Not a cold corporation selling from afar.
+                </p>
+                <p>
+                  While I am a technologist, I know that relationships are
+                  forged face to face. In me, you get someone who answers
+                  the phone, shows up, and whose success is tied to yours.
+                  I don&apos;t just hide behind Zoom calls.
+                </p>
+                <div>
+                  <p>For most practices, it starts the same way:</p>
+                  <ul className="mt-3 space-y-2">
+                    <li className="flex gap-2.5">
+                      <span className="mt-[9px] h-1.5 w-1.5 shrink-0 rounded-full bg-orange" />
+                      <span>
+                        A website that works, one customers can find on Google
+                        and in AI answers.
+                      </span>
+                    </li>
+                    <li className="flex gap-2.5">
+                      <span className="mt-[9px] h-1.5 w-1.5 shrink-0 rounded-full bg-orange" />
+                      <span>
+                        Then a cleaner back office: scheduling, payments, and
+                        follow-ups.
+                      </span>
+                    </li>
+                    <li className="flex gap-2.5">
+                      <span className="mt-[9px] h-1.5 w-1.5 shrink-0 rounded-full bg-orange" />
+                      <span>Simple AI handles the repetitive parts.</span>
+                    </li>
+                  </ul>
+                  <p className="mt-3">Easier to find, easier to run.</p>
+                </div>
+              </div>
+              <div className="relative min-h-64 border-t border-foreground/10 md:border-t-0 md:border-l">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/images/book-practice-reception.jpg"
+                  alt="The front desk of a bright, established med spa practice"
+                  className="absolute inset-0 h-full w-full object-cover"
+                />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <Panel className="mt-12">
+          <div className="grid gap-8 md:grid-cols-2 md:items-center">
+            <div>
+              <h2 className="font-display text-2xl font-bold md:text-3xl">
+                Free discovery call · 30 minutes
+              </h2>
+              <p className="mt-4 leading-relaxed text-muted-foreground">
+                Ready to talk? Tell me a little about your practice, then pick
+                a time that suits you. No charge and no pitch, just a
+                conversation about your situation.
+              </p>
+              <DiscoveryForm />
+            </div>
+            {/* The free guide as two loose sheets fanned in a V — the same
+                visual as the AEO page guide card. */}
+            <div aria-hidden="true" className="relative mx-auto h-[380px] w-full max-w-sm md:h-[430px]">
+              {/* Back sheet: the inside page */}
+              <div className="absolute top-0 right-0 bottom-0 my-auto flex h-[300px] w-[64%] rotate-[7deg] flex-col rounded-md border border-black/10 bg-[#fffdf8] p-4 text-neutral-800 shadow-2xl md:h-[340px]">
+                <p className="font-mono text-[9px] tracking-widest text-neutral-500 uppercase">
+                  Inside the guide
+                </p>
+                <p className="mt-1.5 font-display text-sm font-bold">
+                  The loop that gets you named
+                </p>
+                <div className="mt-3 space-y-2">
+                  {[
+                    "Complete the profile",
+                    "Earn reviews on a rhythm",
+                    "Fix your citations",
+                    "Make booking one tap",
+                  ].map((title) => (
+                    <div key={title} className="flex items-center gap-2">
+                      <span className="flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded-[3px] bg-orange text-[9px] font-bold text-white">
+                        ✓
+                      </span>
+                      <span className="text-[11px] font-medium">{title}</span>
+                    </div>
+                  ))}
+                </div>
+                <div className="mt-auto border-t border-neutral-200 pt-3">
+                  <p className="font-mono text-[8px] tracking-widest text-neutral-400 uppercase">
+                    Answer share
+                  </p>
+                  <div className="mt-1.5 flex h-10 items-end gap-1.5">
+                    <span className="w-4 bg-neutral-300" style={{ height: "30%" }} />
+                    <span className="w-4 bg-neutral-300" style={{ height: "45%" }} />
+                    <span className="w-4 bg-neutral-400" style={{ height: "60%" }} />
+                    <span className="w-4 bg-orange/70" style={{ height: "80%" }} />
+                    <span className="w-4 bg-orange" style={{ height: "100%" }} />
+                  </div>
+                </div>
+              </div>
+              {/* Front sheet: the title page */}
+              <div className="absolute top-0 bottom-0 left-0 my-auto flex h-[320px] w-[64%] rotate-[-6deg] flex-col rounded-md border border-black/10 bg-[#fffdf8] p-4 text-neutral-800 shadow-2xl md:h-[365px]">
+                <p className="font-mono text-[9px] tracking-widest text-orange uppercase">
+                  Rashad Media · Free guide
+                </p>
+                <p className="mt-2 font-display text-[22px] leading-tight font-bold">
+                  When Customers Ask AI
+                </p>
+                <p className="mt-1.5 text-[11px] leading-snug text-neutral-600">
+                  How to get AI to name your business when customers ask. The
+                  names it gives get the calls.
+                </p>
+                <div className="mt-3 flex items-center gap-1.5 rounded-full border border-neutral-300 px-3 py-1.5">
+                  <span className="text-[10px] text-neutral-700">
+                    best dentist in Philadelphia
+                  </span>
+                  <span className="h-3 w-[5px] animate-pulse bg-orange" />
+                </div>
+                <div className="mt-3 rounded-md bg-neutral-100 p-2.5">
+                  <p className="text-[9px] text-neutral-500">
+                    The AI answers with names. One of them:
+                  </p>
+                  <p className="mt-0.5 text-[11px] font-semibold">
+                    Brightpath Dental · Voorhees
+                  </p>
+                </div>
+                <div className="mt-auto space-y-1.5 pt-3">
+                  <div className="h-1.5 w-full rounded bg-neutral-200" />
+                  <div className="h-1.5 w-11/12 rounded bg-neutral-200" />
+                  <div className="h-1.5 w-4/5 rounded bg-neutral-200" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </Panel>
+
+        <div className="mt-6 max-w-2xl px-1">
+          <p className="leading-relaxed font-medium text-foreground/85">
+            Still figuring out what you need? Start free. Run the AI
+            Visibility Check and see how your practice shows up when
+            customers ask AI.
+          </p>
+          <a
+            href="/aeo"
+            className="mt-2 inline-block font-mono text-xs tracking-widest uppercase text-orange hover:text-foreground"
+          >
+            Run the free AI Visibility Check →
+          </a>
+        </div>
+
+        <section className="mt-12">
+          <h2 className="font-display text-4xl font-bold leading-tight md:text-5xl">
+            Questions<span className="text-orange">.</span>
+          </h2>
+          <div className="mt-8 grid gap-4">
             {FAQS.map((faq) => (
               <div
                 key={faq.q}
-                className="rounded-xl border border-white/10 p-5"
+                className="rounded-xl border border-foreground/10 bg-background p-5"
               >
-                <h3 className="font-display text-lg font-semibold text-white">
+                <h3 className="font-display text-lg font-semibold">
                   {faq.q}
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">

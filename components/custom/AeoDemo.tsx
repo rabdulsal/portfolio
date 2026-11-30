@@ -3,6 +3,8 @@
 import { useState } from "react";
 import {
   inputCls,
+  heroInputCls,
+  heroBtnCls,
   labelCls,
   primaryBtnCls as buttonCls,
   linkBtnCls,
@@ -119,8 +121,7 @@ export default function AeoDemo() {
         </div>
         <h3 className="font-display text-lg font-semibold mb-1">Get the full answer</h3>
         <p className="text-sm text-muted-foreground leading-relaxed mb-4">
-          The complete answer, word for word, with the sources it pulled from. Sent to
-          your inbox, free.
+          The complete answer, word for word, with its sources. In your inbox, free.
         </p>
         <form onSubmit={handleUnlock} className="space-y-4">
           <div>
@@ -177,33 +178,35 @@ export default function AeoDemo() {
   }
 
   return (
-    <form onSubmit={handleRun} className="space-y-4">
-      <div>
-        <label htmlFor="demo-company" className={labelCls}>
-          Company name *
-        </label>
-        <input
-          id="demo-company"
-          type="text"
-          required
-          value={company}
-          onChange={(e) => setCompany(e.target.value)}
-          className={inputCls}
-          placeholder="Your business name"
-        />
-      </div>
-      <div>
-        <label htmlFor="demo-city" className={labelCls}>
-          City (optional)
-        </label>
-        <input
-          id="demo-city"
-          type="text"
-          value={city}
-          onChange={(e) => setCity(e.target.value)}
-          className={inputCls}
-          placeholder="City and state"
-        />
+    <form onSubmit={handleRun} className="space-y-5">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div className="sm:col-span-2">
+          <label htmlFor="demo-company" className={labelCls}>
+            Company name *
+          </label>
+          <input
+            id="demo-company"
+            type="text"
+            required
+            value={company}
+            onChange={(e) => setCompany(e.target.value)}
+            className={heroInputCls}
+            placeholder="Your business name"
+          />
+        </div>
+        <div>
+          <label htmlFor="demo-city" className={labelCls}>
+            City (optional)
+          </label>
+          <input
+            id="demo-city"
+            type="text"
+            value={city}
+            onChange={(e) => setCity(e.target.value)}
+            className={heroInputCls}
+            placeholder="City and state"
+          />
+        </div>
       </div>
       {/* Honeypot: hidden from people, filled by bots */}
       <div className="hidden" aria-hidden="true">
@@ -219,7 +222,7 @@ export default function AeoDemo() {
         </label>
       </div>
       {errorMsg && <p className="text-sm text-red-400">{errorMsg}</p>}
-      <button type="submit" disabled={!canRun} className={buttonCls}>
+      <button type="submit" disabled={!canRun} className={heroBtnCls}>
         {phase === "running" ? "Asking the AI..." : "Ask the AI"}
       </button>
       {phase === "running" && (
@@ -227,10 +230,6 @@ export default function AeoDemo() {
           Asking about {company.trim()} now. A live answer takes a few seconds.
         </p>
       )}
-      <p className="text-xs text-muted-foreground leading-relaxed">
-        One real question, asked live. You see the start of the answer here. The full
-        answer goes by email.
-      </p>
     </form>
   );
 }

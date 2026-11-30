@@ -13,6 +13,15 @@ export const inputCls =
 export const labelCls =
   "block font-mono text-[11px] tracking-widest uppercase text-muted-foreground mb-1.5";
 
+/** Hero search input: the AEO demo's top-of-page search bar. Same fills and
+ * borders as inputCls, sized up so the bar carries the page. */
+export const heroInputCls =
+  "w-full px-5 py-4 rounded-lg bg-foreground/5 border border-foreground/15 text-lg text-foreground placeholder:text-muted-foreground/60 focus:outline-none focus:ring-2 focus:ring-orange/60 focus:border-orange/60";
+
+/** Full-width primary button matched to the hero search bar. */
+export const heroBtnCls =
+  "w-full py-4 rounded-lg bg-orange text-white font-mono text-base tracking-widest uppercase hover:bg-orange/90 transition-colors disabled:opacity-40 disabled:cursor-not-allowed";
+
 /** Full-width primary submit button. */
 export const primaryBtnCls =
   "w-full py-3 rounded-md bg-orange text-white font-mono text-sm tracking-widest uppercase hover:bg-orange/90 transition-colors disabled:opacity-40 disabled:cursor-not-allowed";

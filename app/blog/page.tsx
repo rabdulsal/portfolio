@@ -67,7 +67,7 @@ export default async function BlogIndex() {
   return (
     <BlogShell>
       <BlogHero />
-      <div className="max-w-3xl mx-auto px-6 pt-4">
+      <div className="max-w-6xl mx-auto px-6 pt-4">
         <div className="divide-y divide-white/10 border-t border-white/10">
           {posts.length === 0 && (
             <p className="py-10 text-muted-foreground">The first post is on its way.</p>

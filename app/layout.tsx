@@ -26,14 +26,14 @@ const cloudName = process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME;
 const iconUrl = `https://res.cloudinary.com/${cloudName}/image/upload/v1744870439/qy3rpcppyfp6cs4nwv52.png`;
 
 export const metadata: Metadata = {
-  title: 'Rashad Salaam — Staff iOS Engineer + AI Automation',
+  title: 'Rashad Salaam — AI Consulting & Web Design for Small Businesses',
   description:
-    'Penn Medicine CIO 100 Award recipient. Published researcher. 10+ years shipping enterprise iOS. Salaam Solutions LLC.',
+    'AI consulting, web design, and search optimization for small businesses in the Philadelphia area. A decade building enterprise-grade software. Salaam Solutions LLC.',
   icons: { icon: iconUrl, shortcut: iconUrl, apple: iconUrl },
   openGraph: {
-    title: 'Rashad Salaam — Staff iOS Engineer + AI Automation',
+    title: 'Rashad Salaam — AI Consulting & Web Design for Small Businesses',
     description:
-      'Penn Medicine CIO 100 Award recipient. Published researcher. 10+ years shipping enterprise iOS.',
+      'AI consulting, web design, and search optimization for small businesses in the Philadelphia area.',
     type: 'website',
     url: 'https://www.rashadsalaam.com',
   },
