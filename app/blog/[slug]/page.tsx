@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import BlogShell from '@/components/custom/BlogShell';
+import BlogConceptCarousel from '@/components/custom/BlogConceptCarousel';
 import { Markdown } from '@/lib/markdown';
 import {
   SITE_URL, absoluteImage, formatDate, getAllPosts, getPost, postUrl,
@@ -60,11 +61,11 @@ const FOOTER_CTAS = [
     linkText: 'Get the free guide →',
   },
   {
-    label: 'Fractional cybersecurity',
-    title: 'Someone whose job is to think about how systems fail',
-    body: 'If your business runs on systems like the ones in these posts, and you do not have someone whose job is to think about how they fail, I do that work on a fractional basis. Security reviews, incident readiness, and the boring controls that keep a bad day from becoming a bad quarter.',
+    label: 'Free discovery call',
+    title: 'Start with a free 30-minute call',
+    body: 'Web design, AI consulting, and search optimization for small practices. Tell me what takes up too much of your day. Before we talk, I run a free Web Presence Assessment, so we start from how you actually show up on Google and in AI answers. You leave with a plan, and one clear first step for your back office.',
     href: '/book',
-    linkText: 'Book a call →',
+    linkText: 'Book a free call →',
   },
 ];
 
@@ -112,14 +113,16 @@ export default async function BlogPost({ params }: { params: { slug: string } })
           {post.author} · {formatDate(post.publishedAt)} · {post.readMinutes} min read
         </p>
 
-        {image && (
+        {post.slug === 'why-i-rebuilt-my-website' ? (
+          <BlogConceptCarousel />
+        ) : image ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
             src={post.featuredImage}
             alt=""
             className="mt-10 w-full rounded-xl border border-white/10"
           />
-        )}
+        ) : null}
 
         <div className="mt-10 max-w-3xl">
           <Markdown source={post.body} />
