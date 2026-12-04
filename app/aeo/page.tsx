@@ -16,21 +16,29 @@ const LOOP = [
     step: "01",
     title: "Complete the profile",
     body: "Every field, every photo, every hour, correct. AI pulls from your profile first. Gaps read as absence.",
+    image: "/images/aeo-step-profile.jpg",
+    alt: "3D illustration of layered glass profile cards with orange checkmarks, photo thumbnails, and a small clock, one checkbox still empty",
   },
   {
     step: "02",
     title: "Earn reviews on a rhythm",
     body: "Ask after every good job. Reply to every review. Fresh reviews say you are open, active, and trusted.",
+    image: "/images/aeo-step-reviews.jpg",
+    alt: "3D illustration of a deep teal arrow climbing past gold stars and speech bubbles over stacked glass layers, reviews building over time",
   },
   {
     step: "03",
     title: "Fix your citations",
     body: "Name, address, and phone identical everywhere the web lists you. Mismatches split your record and cost you the mention.",
+    image: "/images/aeo-step-citations.jpg",
+    alt: "3D illustration of scattered listing cards and map pins aligning into one consistent business listing card with an orange pin",
   },
   {
     step: "04",
     title: "Make booking one tap",
     body: "The AI names you, the customer acts in seconds. A slow booking path hands the job to the next name.",
+    image: "/images/aeo-step-booking.jpg",
+    alt: "3D illustration of a glass calendar card with one day highlighted in burgundy above a glossy plum button with tap ripples",
   },
 ];
 
@@ -86,18 +94,43 @@ export default function AeoGuidePage() {
           </div>
         </div>
         <AeoStats />
-        <Panel className="space-y-5 mb-12">
-          {LOOP.map((item) => (
-            <div key={item.step} className="flex gap-4">
-              <span className="font-mono text-xs text-orange tracking-widest pt-1">
-                {item.step}
-              </span>
-              <div>
-                <h3 className="font-display text-lg font-semibold mb-1">{item.title}</h3>
-                <p className="text-sm text-foreground/75 leading-relaxed">{item.body}</p>
+        <div className="mb-8">
+          <p className="font-mono text-xs text-orange tracking-widest uppercase mb-2">
+            The loop
+          </p>
+          <h2 className="font-display text-2xl md:text-3xl font-bold mb-2">
+            Four fixes. Then keep them current.
+          </h2>
+          <p className="text-sm text-muted-foreground leading-relaxed max-w-2xl">
+            Getting into the answer is not one project. It is these four things,
+            done once and then kept on a rhythm.
+          </p>
+        </div>
+        <Panel className="mb-12">
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+            {LOOP.map((item) => (
+              <div
+                key={item.step}
+                className="overflow-hidden rounded-lg border border-foreground/10"
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={item.image}
+                  alt={item.alt}
+                  className="h-64 w-full object-cover md:h-80"
+                />
+                <div className="flex gap-4 p-5 md:p-6">
+                  <span className="font-mono text-xs text-orange tracking-widest pt-1">
+                    {item.step}
+                  </span>
+                  <div>
+                    <h3 className="font-display text-lg font-semibold mb-1">{item.title}</h3>
+                    <p className="text-sm text-foreground/75 leading-relaxed">{item.body}</p>
+                  </div>
+                </div>
               </div>
-            </div>
-          ))}
+            ))}
+          </div>
         </Panel>
 
         {/* Free guide: the bottom of the page */}

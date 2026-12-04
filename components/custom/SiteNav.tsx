@@ -14,6 +14,7 @@ const LOGO =
 const LINKS = [
   { label: "Projects", href: "/#projects" },
   { label: "Blog", href: "/blog/" },
+  { label: "AEO", href: "/aeo" },
   { label: "Book", href: "/book" },
 ];
 
@@ -33,6 +34,7 @@ export default function SiteNav({ variant = "sticky" }: { variant?: "sticky" | "
 
   const isActive = (label: string) =>
     (label === "Blog" && pathname.startsWith("/blog")) ||
+    (label === "AEO" && pathname.startsWith("/aeo")) ||
     (label === "Book" && pathname.startsWith("/book"));
 
   const inner = (
@@ -51,6 +53,9 @@ export default function SiteNav({ variant = "sticky" }: { variant?: "sticky" | "
       <div className="flex items-center gap-5">
         <Link href="/blog/" className={`${linkClass(isActive("Blog"))} lg:hidden`}>
           Blog
+        </Link>
+        <Link href="/aeo" className={`${linkClass(isActive("AEO"))} lg:hidden`}>
+          AEO
         </Link>
         <Link href="/book" className={`${linkClass(isActive("Book"))} lg:hidden`}>
           Book

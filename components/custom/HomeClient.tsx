@@ -98,11 +98,13 @@ export type LatestPost = {
   image?: string;
 };
 
-export default function HomeClient({ latestPost }: { latestPost?: LatestPost | null }) {
-
+export default function HomeClient({
+  latestPost,
+}: {
+  latestPost?: LatestPost | null;
+}) {
   return (
     <main className="min-h-screen bg-background text-foreground overflow-x-hidden">
-
       {/* ── Fixed Nav ─────────────────────────────────────────────────── */}
       <SiteNav variant="fixed" />
 
@@ -116,7 +118,6 @@ export default function HomeClient({ latestPost }: { latestPost?: LatestPost | n
 
         <div className="relative z-10 flex-1 flex items-end max-w-6xl mx-auto w-full px-6 pb-16 pt-32">
           <div className="w-full grid grid-cols-1 lg:grid-cols-5 gap-8 items-end">
-
             {/* Left: name + sub */}
             <div className="lg:col-span-3 flex flex-col gap-5">
               {/* Section label */}
@@ -148,7 +149,7 @@ export default function HomeClient({ latestPost }: { latestPost?: LatestPost | n
               >
                 <span className="h-px w-6 bg-orange" />
                 <span className="font-mono text-xs text-orange tracking-[0.2em] uppercase">
-                  Founder · Builder · Neighbor
+                  Builder · Operator · Partner
                 </span>
               </motion.div>
 
@@ -159,8 +160,8 @@ export default function HomeClient({ latestPost }: { latestPost?: LatestPost | n
                 transition={{ duration: 0.5, delay: 0.5 }}
                 className="text-muted-foreground text-base max-w-md leading-relaxed"
               >
-                A decade building enterprise-grade software. CIO 100 Award winner.
-                Published AI researcher. Founder at{" "}
+                A decade building enterprise-grade software. CIO 100 Award
+                winner. Published AI researcher. Founder at{" "}
                 <span className="text-white">Salaam Solutions LLC</span>.
               </motion.p>
 
@@ -191,7 +192,11 @@ export default function HomeClient({ latestPost }: { latestPost?: LatestPost | n
             <motion.div
               initial={{ opacity: 0, scale: 0.96 }}
               animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.7, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+              transition={{
+                duration: 0.7,
+                delay: 0.2,
+                ease: [0.16, 1, 0.3, 1],
+              }}
               className="lg:col-span-2 flex justify-center lg:justify-end"
             >
               <div className="relative">
@@ -210,9 +215,21 @@ export default function HomeClient({ latestPost }: { latestPost?: LatestPost | n
                 {/* Social links beside photo */}
                 <div className="absolute -right-10 top-1/2 -translate-y-1/2 flex flex-col gap-4 hidden lg:flex">
                   {[
-                    { icon: Github,   href: "https://github.com/rabdulsal",                  label: "GitHub"   },
-                    { icon: Linkedin, href: "https://www.linkedin.com/in/rashadabdulsalaam/", label: "LinkedIn" },
-                    { icon: Mail,     href: "mailto:rabdulsalaam@gmail.com",                  label: "Email"    },
+                    {
+                      icon: Github,
+                      href: "https://github.com/rabdulsal",
+                      label: "GitHub",
+                    },
+                    {
+                      icon: Linkedin,
+                      href: "https://www.linkedin.com/in/rashadabdulsalaam/",
+                      label: "LinkedIn",
+                    },
+                    {
+                      icon: Mail,
+                      href: "mailto:rabdulsalaam@gmail.com",
+                      label: "Email",
+                    },
                   ].map(({ icon: Icon, href, label }) => (
                     <a
                       key={label}
@@ -238,7 +255,10 @@ export default function HomeClient({ latestPost }: { latestPost?: LatestPost | n
           transition={{ delay: 1.2 }}
           className="relative z-10 flex justify-center pb-8"
         >
-          <a href="#credentials" className="flex flex-col items-center gap-1 text-muted-foreground hover:text-white transition-colors">
+          <a
+            href="#credentials"
+            className="flex flex-col items-center gap-1 text-muted-foreground hover:text-white transition-colors"
+          >
             <ArrowDown className="w-4 h-4 animate-bounce" />
           </a>
         </motion.div>
@@ -250,7 +270,10 @@ export default function HomeClient({ latestPost }: { latestPost?: LatestPost | n
       </div>
 
       {/* ── What I do ──────────────────────────────────────────── */}
-      <section id="help" className="py-24 border-t border-[hsl(var(--border-subtle))]">
+      <section
+        id="help"
+        className="py-24 border-t border-[hsl(var(--border-subtle))]"
+      >
         <div className="max-w-6xl mx-auto px-6">
           <motion.div
             initial={{ opacity: 0, y: 16 }}
@@ -292,7 +315,10 @@ export default function HomeClient({ latestPost }: { latestPost?: LatestPost | n
       </section>
 
       {/* ── Projects ──────────────────────────────────────────────────── */}
-      <section id="projects" className="py-24 border-t border-[hsl(var(--border-subtle))]">
+      <section
+        id="projects"
+        className="py-24 border-t border-[hsl(var(--border-subtle))]"
+      >
         <div className="max-w-6xl mx-auto px-6">
           <motion.div
             initial={{ opacity: 0, y: 16 }}
@@ -306,7 +332,8 @@ export default function HomeClient({ latestPost }: { latestPost?: LatestPost | n
               <span className="text-orange">work.</span>
             </h2>
             <p className="text-muted-foreground mb-10 max-w-lg">
-              Live products in the real world, and concept sites that show what your practice could have.
+              Live products in the real world, and concept sites that show what
+              your practice could have.
             </p>
           </motion.div>
 
@@ -320,7 +347,10 @@ export default function HomeClient({ latestPost }: { latestPost?: LatestPost | n
 
       {/* ── Writing ───────────────────────────────────────────────────── */}
       {latestPost && (
-        <section id="writing" className="py-24 border-t border-[hsl(var(--border-subtle))]">
+        <section
+          id="writing"
+          className="py-24 border-t border-[hsl(var(--border-subtle))]"
+        >
           <div className="max-w-6xl mx-auto px-6">
             <motion.div
               initial={{ opacity: 0, y: 16 }}
@@ -328,13 +358,15 @@ export default function HomeClient({ latestPost }: { latestPost?: LatestPost | n
               viewport={{ once: true, margin: "-80px" }}
               transition={{ duration: 0.5 }}
             >
-                <h2 className="font-display font-bold text-4xl md:text-5xl text-white mb-3 leading-tight">
+              <h2 className="font-display font-bold text-4xl md:text-5xl text-white mb-3 leading-tight">
                 Latest
                 <br />
                 <span className="text-orange">writing.</span>
               </h2>
               <p className="text-muted-foreground mb-10 max-w-lg">
-                Plain-English writing for practice owners: getting found, getting booked, getting paid, and the bigger AI stories when they count.
+                Plain-English writing for practice owners: getting found,
+                getting booked, getting paid, and the bigger AI stories when
+                they count.
               </p>
             </motion.div>
 
@@ -364,7 +396,9 @@ export default function HomeClient({ latestPost }: { latestPost?: LatestPost | n
                 <h3 className="mt-2 font-display text-xl md:text-2xl font-semibold text-white group-hover:text-orange transition-colors">
                   {latestPost.title}
                 </h3>
-                <p className="mt-3 text-sm leading-6 text-muted-foreground">{latestPost.excerpt}</p>
+                <p className="mt-3 text-sm leading-6 text-muted-foreground">
+                  {latestPost.excerpt}
+                </p>
                 <span className="mt-4 font-mono text-xs text-orange tracking-widest uppercase">
                   Read the post →
                 </span>
@@ -382,7 +416,10 @@ export default function HomeClient({ latestPost }: { latestPost?: LatestPost | n
       )}
 
       {/* ── Contact ───────────────────────────────────────────────────── */}
-      <section id="contact" className="py-24 border-t border-[hsl(var(--border-subtle))]">
+      <section
+        id="contact"
+        className="py-24 border-t border-[hsl(var(--border-subtle))]"
+      >
         <div className="max-w-6xl mx-auto px-6">
           <motion.div
             initial={{ opacity: 0, y: 16 }}
@@ -407,22 +444,21 @@ export default function HomeClient({ latestPost }: { latestPost?: LatestPost | n
                   className="h-44 w-44 rounded-full border border-white/10 object-cover md:h-52 md:w-52"
                 />
                 <p className="mt-4 text-center text-sm italic text-muted-foreground md:text-left">
-                  Founder · Builder · Neighbor
+                  Builder · Operator · Partner
                 </p>
               </div>
               <div className="space-y-4 leading-relaxed text-muted-foreground">
                 <p>
                   My name is Rashad Salaam. I am a proud father, software
-                  developer, and health enthusiast. I've been in the
-                  software industry for well over a decade now, with
-                  experience building enterprise-grade technology for
-                  healthcare firms, logistics companies, finance, and retail.
+                  developer, and health enthusiast. I've been in the software
+                  industry for well over a decade now, with experience building
+                  enterprise-grade technology for healthcare firms, logistics
+                  companies, finance, and retail.
                 </p>
                 <p>
-                  I have a deep respect for small businesses. I want to take
-                  the high standards and best practices used by large
-                  institutions to empower Philadelphia and New Jersey area
-                  business owners.
+                  I have a deep respect for small businesses. I want to take the
+                  high standards and best practices used by large institutions
+                  to empower Philadelphia and New Jersey area business owners.
                 </p>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
@@ -448,7 +484,6 @@ export default function HomeClient({ latestPost }: { latestPost?: LatestPost | n
               Book a call →
             </a>
           </div>
-
         </div>
       </section>
 
@@ -463,19 +498,25 @@ export default function HomeClient({ latestPost }: { latestPost?: LatestPost | n
             className="rounded-full block"
           />
           <span className="font-mono text-[10px] text-muted-foreground tracking-widest">
-            © {new Date().getFullYear()} Salaam Solutions LLC · All rights reserved
+            © {new Date().getFullYear()} Salaam Solutions LLC · All rights
+            reserved
           </span>
           <div className="flex items-center gap-6">
             {[
-              { label: "GitHub",   href: "https://github.com/rabdulsal" },
-              { label: "LinkedIn", href: "https://www.linkedin.com/in/rashadabdulsalaam/" },
-              { label: "Blog",     href: "/blog/" },
-              { label: "Email",    href: "mailto:rabdulsalaam@gmail.com" },
+              { label: "GitHub", href: "https://github.com/rabdulsal" },
+              {
+                label: "LinkedIn",
+                href: "https://www.linkedin.com/in/rashadabdulsalaam/",
+              },
+              { label: "Blog", href: "/blog/" },
+              { label: "Email", href: "mailto:rabdulsalaam@gmail.com" },
             ].map(({ label, href }) => (
               <a
                 key={label}
                 href={href}
-                target={label !== "Email" && label !== "Blog" ? "_blank" : undefined}
+                target={
+                  label !== "Email" && label !== "Blog" ? "_blank" : undefined
+                }
                 rel="noopener noreferrer"
                 className="font-mono text-[10px] text-muted-foreground hover:text-white transition-colors tracking-widest uppercase"
               >
@@ -485,7 +526,6 @@ export default function HomeClient({ latestPost }: { latestPost?: LatestPost | n
           </div>
         </div>
       </footer>
-
     </main>
   );
 }

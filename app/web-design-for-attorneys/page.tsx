@@ -12,7 +12,7 @@ export default function Page() {
     <IndustryPage
       data={{
         industry: "Attorneys",
-        headline: "A website that respects how clients actually choose a lawyer.",
+        headline: "A website that respects how clients pick attorneys.",
         intro:
           "People hiring a lawyer are usually stressed, searching at night, and comparing three firms at once. They want your fees, your focus, and a way to book without calling. Rashad Media builds law practice websites that answer all three.",
         pains: [

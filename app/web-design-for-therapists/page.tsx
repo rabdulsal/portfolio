@@ -12,7 +12,7 @@ export default function Page() {
     <IndustryPage
       data={{
         industry: "Therapists",
-        headline: "Your own home on the web, not just a directory profile.",
+        headline: "Your home on the web, not a directory listing.",
         intro:
           "Many excellent therapists are invisible outside one directory profile they pay for monthly. Clients cannot book, cannot get a feel for you, and cannot find you anywhere else. Rashad Media builds therapy practice websites that are calm, clear, and yours.",
         pains: [

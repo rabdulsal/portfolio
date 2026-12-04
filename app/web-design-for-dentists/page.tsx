@@ -12,7 +12,7 @@ export default function Page() {
     <IndustryPage
       data={{
         industry: "Dentists",
-        headline: "A website that books patients while you are with patients.",
+        headline: "A website booking patients while you work.",
         intro:
           "Most new patients find you on Google, check you on their phone, and decide in under a minute. If booking means calling during office hours, many of them quietly choose the next practice. Rashad Media builds dental websites that close that gap, and keeps them running.",
         pains: [

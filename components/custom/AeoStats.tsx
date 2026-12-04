@@ -3,16 +3,44 @@
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
-const STATS = [
-  { value: "39.4%", label: "of US desktop searches now carry an AI Overview" },
-  { value: "68%", label: "of searches end without a single click" },
-  { value: "97%", label: "of customers read reviews before they choose" },
-  { value: "45%", label: "now ask an AI tool for local recommendations" },
+const STATS: {
+  value: string;
+  label: string;
+  image: string;
+  alt: string;
+}[] = [
+  {
+    value: "39.4%",
+    label: "of US desktop searches now carry an AI Overview",
+    image: "/images/aeo-stat-profile.jpg",
+    alt: "A practice owner completing her business profile on a laptop at her desk",
+  },
+  {
+    value: "68%",
+    label: "of searches end without a single click",
+    image: "/images/aeo-stat-booking.jpg",
+    alt: "A customer booking an appointment in one tap on a phone calendar",
+  },
+  {
+    value: "97%",
+    label: "of customers read reviews before they choose",
+    image: "/images/aeo-stat-reviews.jpg",
+    alt: "A patient leaving a review on his phone at the front desk while a staff member smiles",
+  },
+  {
+    value: "45%",
+    label: "now ask an AI tool for local recommendations",
+    image: "/images/aeo-stat-citations.jpg",
+    alt: "A practice owner comparing her business details across a laptop and a phone",
+  },
 ];
 
-// One stat at a time, big and horizontal, fading out as the next fades in.
-// No boxes: the stat sits on the page, with small pill indicators below
-// (same pattern as the homepage project carousel). Pauses on hover.
+// One stat at a time, fading out as the next fades in, with the AEO step
+// image matched to the stat's subject beside it — sized like the image
+// under the page heading (half the row, tall). Small pill indicators
+// below (same pattern as the homepage project carousel). Pauses on hover.
+// The section is deliberately roomy: tall padding and wide gaps, so the
+// stat never feels cramped.
 export default function AeoStats() {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -27,11 +55,11 @@ export default function AeoStats() {
 
   return (
     <div
-      className="mb-10 py-6"
+      className="mb-16 pt-[6.5rem] pb-20 md:pt-[8.5rem] md:pb-28"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
-      <div className="flex min-h-36 items-center justify-center sm:min-h-28">
+      <div className="flex min-h-[480px] items-center md:min-h-[420px]">
         <AnimatePresence mode="wait">
           <motion.div
             key={index}
@@ -39,18 +67,28 @@ export default function AeoStats() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.45 }}
-            className="flex flex-col items-center gap-2 text-center sm:flex-row sm:gap-5 sm:text-left"
+            className="grid w-full grid-cols-1 items-center gap-10 md:grid-cols-2 md:gap-14"
           >
-            <span className="font-display text-6xl font-bold leading-none text-orange tabular-nums md:text-7xl">
-              {s.value}
-            </span>
-            <span className="max-w-xs text-base leading-snug text-muted-foreground">
-              {s.label}
-            </span>
+            <div className="relative min-h-80 overflow-hidden rounded-lg border border-foreground/10 md:min-h-[420px]">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={s.image}
+                alt={s.alt}
+                className="absolute inset-0 h-full w-full object-cover object-center"
+              />
+            </div>
+            <div className="flex flex-col items-center gap-6 text-center md:items-start md:text-left">
+              <span className="font-display text-7xl font-bold leading-none text-orange tabular-nums md:text-8xl lg:text-9xl">
+                {s.value}
+              </span>
+              <span className="max-w-md text-lg leading-snug text-muted-foreground md:text-xl">
+                {s.label}
+              </span>
+            </div>
           </motion.div>
         </AnimatePresence>
       </div>
-      <div className="mt-5 flex items-center justify-center gap-1.5">
+      <div className="mt-12 flex items-center justify-center gap-1.5 md:mt-16">
         {STATS.map((stat, i) => (
           <button
             key={stat.label}
