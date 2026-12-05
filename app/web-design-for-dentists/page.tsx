@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import IndustryPage from "@/components/custom/IndustryPage";
+import { INDUSTRY_FAQ_CORE, DENTIST_FAQ } from "@/components/custom/faqs";
 
 export const metadata: Metadata = {
   title: "Web Design & AI for Dentists | Rashad Media",
@@ -39,6 +40,7 @@ export default function Page() {
         sliceImages: ["/screenshots/slices/dental-scheduling.jpg", "/screenshots/slices/dental-forms.jpg", "/screenshots/slices/dental-services.jpg", "/screenshots/slices/dental-support.jpg"],
         image: "/screenshots/brightpath-dental.jpg",
         imageAlt: "Dental exam room at the Brightpath Dental concept site",
+        faqs: [...INDUSTRY_FAQ_CORE, DENTIST_FAQ],
       }}
     />
   );

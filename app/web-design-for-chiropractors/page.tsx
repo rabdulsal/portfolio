@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import IndustryPage from "@/components/custom/IndustryPage";
+import { INDUSTRY_FAQ_CORE, CHIROPRACTOR_FAQ } from "@/components/custom/faqs";
 
 export const metadata: Metadata = {
   title: "Web Design & AI for Chiropractors | Rashad Media",
@@ -39,6 +40,7 @@ export default function Page() {
         sliceImages: ["/screenshots/slices/chiro-scheduling.jpg", "/screenshots/slices/chiro-forms.jpg", "/screenshots/slices/chiro-services.jpg", "/screenshots/slices/chiro-guide.jpg"],
         image: "/screenshots/align-chiropractic.jpg",
         imageAlt: "Chiropractic adjustment at the Align Chiropractic concept site",
+        faqs: [...INDUSTRY_FAQ_CORE, CHIROPRACTOR_FAQ],
       }}
     />
   );

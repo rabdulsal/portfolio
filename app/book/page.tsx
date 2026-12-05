@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import BlogShell from "@/components/custom/BlogShell";
 import DiscoveryForm from "@/components/DiscoveryForm";
 import { WavesBackdrop, Panel } from "@/components/custom/surfaces";
+import FaqAccordion from "@/components/custom/FaqAccordion";
+import { BOOK_FAQS } from "@/components/custom/faqs";
 
 export const metadata: Metadata = {
   title: "Book a call | Rashad Salaam",
@@ -33,24 +35,12 @@ const STEPS = [
   },
 ];
 
-const FAQS = [
-  {
-    q: "How much time do you take on?",
-    a: "I hold a full-time engineering role and take a small number of consulting clients at a time. If my calendar shows no slots, that is the honest answer for this month.",
-  },
-  {
-    q: "What does the discovery call cover?",
-    a: "We start with your free Web Presence Assessment: how you show up on Google and in AI answers, and what is costing you calls. Then your questions, pressure-tested. You leave with clear next steps, in writing.",
-  },
-  {
-    q: "How do projects start?",
-    a: "With the discovery call. We use it to scope the work honestly. If there is a fit, you get a written proposal with a fixed shape and price, and we agree on scope before anything begins.",
-  },
-  {
-    q: "Do you work remotely?",
-    a: "Yes. Calls run on Google Meet and project work runs remote, with Philadelphia-area clients able to meet in person when it helps.",
-  },
-];
+// Book-page keeper from the old local FAQ set; the rest of the section
+// now draws from the canonical set in components/custom/faqs.ts.
+const TIME_FAQ = {
+  q: "How much time do you take on?",
+  a: "I keep my client count small, on purpose. Fewer clients means extraordinary quality and service for each one. If my calendar shows no slots, that is the honest answer for this month.",
+};
 
 export default function BookPage() {
   return (
@@ -291,20 +281,8 @@ export default function BookPage() {
           <h2 className="font-display text-4xl font-bold leading-tight md:text-5xl">
             Questions<span className="text-orange">.</span>
           </h2>
-          <div className="mt-8 grid gap-4">
-            {FAQS.map((faq) => (
-              <div
-                key={faq.q}
-                className="rounded-xl border border-foreground/10 bg-background p-5"
-              >
-                <h3 className="font-display text-lg font-semibold">
-                  {faq.q}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                  {faq.a}
-                </p>
-              </div>
-            ))}
+          <div className="mt-8">
+            <FaqAccordion items={[...BOOK_FAQS, TIME_FAQ]} />
           </div>
         </section>
       </main>

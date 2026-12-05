@@ -2,6 +2,8 @@ import Link from "next/link";
 import BlogShell from "@/components/custom/BlogShell";
 import { WavesBackdrop, Panel } from "@/components/custom/surfaces";
 import ConceptSlices, { type ConceptSlice } from "@/components/custom/ConceptSlices";
+import FaqAccordion from "@/components/custom/FaqAccordion";
+import type { FaqItem } from "@/components/custom/faqs";
 
 export type IndustryData = {
   industry: string;
@@ -15,6 +17,7 @@ export type IndustryData = {
   sliceImages: string[];
   image: string;
   imageAlt: string;
+  faqs?: FaqItem[];
 };
 
 export default function IndustryPage({ data }: { data: IndustryData }) {
@@ -83,6 +86,17 @@ export default function IndustryPage({ data }: { data: IndustryData }) {
             </p>
           </Panel>
         </section>
+
+        {data.faqs && data.faqs.length > 0 && (
+          <section className="mt-12">
+            <h2 className="font-mono text-[11px] tracking-widest uppercase text-muted-foreground">
+              Questions, answered
+            </h2>
+            <div className="mt-5">
+              <FaqAccordion items={data.faqs} />
+            </div>
+          </section>
+        )}
 
         <section className="mt-12">
           <Panel>

@@ -1,10 +1,38 @@
 "use client";
 
 import { useState } from "react";
-import { inputCls, labelCls, primaryBtnCls } from "@/components/custom/fields";
+import {
+  inputCls as sharedInputCls,
+  labelCls as sharedLabelCls,
+  primaryBtnCls as sharedPrimaryBtnCls,
+} from "@/components/custom/fields";
 import { Notice } from "@/components/custom/surfaces";
 
-export default function GuideSignupForm() {
+export default function GuideSignupForm({
+  variant = "default",
+}: {
+  variant?: "default" | "glass";
+}) {
+  // Glass variant (used on /presence's plum guide band): frosted fields
+  // on a translucent card, gold labels, square orange button — the
+  // Specimen A editorial styling tuned for a dark band. Default keeps
+  // the shared classes from fields.ts, so /aeo and /book are unchanged.
+  const inputCls =
+    variant === "glass"
+      ? "w-full px-3 py-2.5 rounded-none bg-white/10 border border-white/25 text-[#f5ead9] placeholder:text-[#f5ead9]/40 focus:outline-none focus:ring-2 focus:ring-[#e8c37a]/70 focus:border-[#e8c37a]/70"
+      : sharedInputCls;
+  const labelCls =
+    variant === "glass"
+      ? "block font-mono text-[11px] tracking-widest uppercase text-[#e8c37a] mb-1.5"
+      : sharedLabelCls;
+  const primaryBtnCls =
+    variant === "glass"
+      ? "w-full py-3 rounded-none bg-orange text-white font-mono text-sm tracking-widest uppercase hover:bg-orange/90 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+      : sharedPrimaryBtnCls;
+  const noteCls =
+    variant === "glass"
+      ? "text-xs text-[#f5ead9]/60 leading-relaxed"
+      : "text-xs text-muted-foreground leading-relaxed";
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [business, setBusiness] = useState("");
@@ -150,7 +178,7 @@ export default function GuideSignupForm() {
       >
         {status === "sending" ? "Sending..." : "Send me the guide"}
       </button>
-      <p className="text-xs text-muted-foreground leading-relaxed">
+      <p className={noteCls}>
         One confirmation email, then the guide. No list, no spam. I reply personally to every
         signup.
       </p>

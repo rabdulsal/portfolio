@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import IndustryPage from "@/components/custom/IndustryPage";
+import { INDUSTRY_FAQ_CORE, MEDSPA_FAQ } from "@/components/custom/faqs";
 
 export const metadata: Metadata = {
   title: "Web Design & AI for Med Spas | Rashad Media",
@@ -39,6 +40,7 @@ export default function Page() {
         sliceImages: ["/screenshots/slices/medspa-booking.jpg", "/screenshots/slices/medspa-treatments.jpg", "/screenshots/slices/medspa-membership.jpg", "/screenshots/slices/medspa-visit.jpg"],
         image: "/screenshots/aurelia-med-spa.jpg",
         imageAlt: "Treatment room at the Aurelia Med Spa concept site",
+        faqs: [...INDUSTRY_FAQ_CORE, MEDSPA_FAQ],
       }}
     />
   );

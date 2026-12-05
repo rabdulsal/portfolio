@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import IndustryPage from "@/components/custom/IndustryPage";
+import { INDUSTRY_FAQ_CORE, THERAPIST_FAQ } from "@/components/custom/faqs";
 
 export const metadata: Metadata = {
   title: "Web Design & AI for Therapists | Rashad Media",
@@ -39,6 +40,7 @@ export default function Page() {
         sliceImages: ["/screenshots/slices/therapy-booking.jpg", "/screenshots/slices/therapy-services.jpg", "/screenshots/slices/therapy-intake.jpg", "/screenshots/slices/therapy-support.jpg"],
         image: "/screenshots/juniper-grove.jpg",
         imageAlt: "Counseling office at the Juniper Grove Counseling concept site",
+        faqs: [...INDUSTRY_FAQ_CORE, THERAPIST_FAQ],
       }}
     />
   );

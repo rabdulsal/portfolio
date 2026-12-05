@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import IndustryPage from "@/components/custom/IndustryPage";
+import { INDUSTRY_FAQ_CORE, ATTORNEY_FAQ } from "@/components/custom/faqs";
 
 export const metadata: Metadata = {
   title: "Web Design & AI for Attorneys | Rashad Media",
@@ -39,6 +40,7 @@ export default function Page() {
         sliceImages: ["/screenshots/slices/law-scheduling.jpg", "/screenshots/slices/law-areas.jpg", "/screenshots/slices/law-fees.jpg", "/screenshots/slices/law-support.jpg"],
         image: "/screenshots/lin-law.jpg",
         imageAlt: "Attorney portrait at the Lin Law concept site",
+        faqs: [...INDUSTRY_FAQ_CORE, ATTORNEY_FAQ],
       }}
     />
   );
