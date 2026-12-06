@@ -1,8 +1,16 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { Playfair_Display } from 'next/font/google';
 import BlogShell from '@/components/custom/BlogShell';
 import BlogHero from '@/components/custom/BlogHero';
 import { SITE_URL, formatDate, getAllPosts, type Post } from '@/lib/blog';
+
+const playfair = Playfair_Display({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700', '800', '900'],
+  style: ['normal', 'italic'],
+});
+const serif = { fontFamily: `${playfair.style.fontFamily}, Georgia, serif` };
 
 // Sheet-driven posts: re-check the sheet every 5 minutes so a status flip
 // in the sheet goes live without a deploy.
@@ -36,7 +44,7 @@ function PostRow({ p }: { p: Post }) {
           {formatDate(p.publishedAt)} · {p.readMinutes} min read
           {p.status === 'draft' && <span className="text-orange"> · DRAFT (dev only)</span>}
         </p>
-        <h2 className="mt-2 font-display text-2xl font-semibold text-white">
+        <h2 style={serif} className="mt-2 text-2xl font-semibold">
           <Link href={`/blog/${p.slug}/`} className="hover:text-orange transition-colors">
             {p.title}
           </Link>
@@ -50,7 +58,7 @@ function PostRow({ p }: { p: Post }) {
             src={thumbOf(p.featuredImage)}
             alt=""
             loading="lazy"
-            className="w-full aspect-square object-cover rounded-lg border border-white/10"
+            className="w-full aspect-square object-cover rounded-none border border-foreground/10"
           />
         </Link>
       )}
@@ -68,7 +76,7 @@ export default async function BlogIndex() {
     <BlogShell>
       <BlogHero />
       <div className="max-w-6xl mx-auto px-6 pt-4">
-        <div className="divide-y divide-white/10 border-t border-white/10">
+        <div className="divide-y divide-foreground/10 border-t border-foreground/10">
           {posts.length === 0 && (
             <p className="py-10 text-muted-foreground">The first post is on its way.</p>
           )}
@@ -81,7 +89,7 @@ export default async function BlogIndex() {
             <p className="font-mono text-[11px] tracking-widest uppercase text-orange">
               Staged drafts — dev only, not published
             </p>
-            <div className="divide-y divide-white/10 border-t border-orange/30 mt-4">
+            <div className="divide-y divide-foreground/10 border-t border-orange/30 mt-4">
               {drafts.map((p) => (
                 <PostRow key={p.slug} p={p} />
               ))}

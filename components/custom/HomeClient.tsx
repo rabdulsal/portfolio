@@ -2,6 +2,38 @@
 
 import { motion } from "framer-motion";
 import { Github, Linkedin, Mail, ArrowDown } from "lucide-react";
+import { Playfair_Display } from "next/font/google";
+import type { ReactNode } from "react";
+
+// House style (Specimen A): Playfair headlines, numbered rule
+// eyebrows, sharp square corners — same treatment as /services,
+// /book, and /aeo.
+const playfair = Playfair_Display({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800", "900"],
+  style: ["normal", "italic"],
+});
+const serif = { fontFamily: `${playfair.style.fontFamily}, Georgia, serif` };
+
+function Eyebrow({
+  n,
+  children,
+  className = "",
+}: {
+  n?: string;
+  children: ReactNode;
+  className?: string;
+}) {
+  return (
+    <p
+      className={`flex items-center gap-3 font-mono text-[11px] tracking-[0.25em] uppercase text-muted-foreground ${className}`}
+    >
+      {n ? <span className="font-semibold text-orange">{n}</span> : null}
+      <span className="h-px w-10 bg-orange" aria-hidden="true" />
+      <span>{children}</span>
+    </p>
+  );
+}
 
 import CredentialStrip from "@/components/custom/CredentialStrip";
 import ProjectCarousel from "@/components/custom/ProjectCarousel";
@@ -70,16 +102,22 @@ const PROJECTS = [
 const HELP_AREAS = [
   {
     title: "Web design",
+    href: "/web-design",
+    linkText: "Websites that book",
     image: "/images/home-help-web.jpg",
     body: "A website customers can find, with services and prices up front and booking wired in. Built, deployed, and kept secure and fast, so you never have to touch the machinery.",
   },
   {
     title: "AI consulting",
+    href: "/services",
+    linkText: "See services",
     image: "/images/home-help-ai.jpg",
     body: "AI wired into the work you already do: scheduling, payments, follow-ups, the inbox. Bring the report or the spreadsheet that eats your afternoon. I map the right tools to it, set them up, and build the custom piece when the shelf runs out.",
   },
   {
     title: "Search optimization",
+    href: "/seo",
+    linkText: "Get found on Google",
     image: "/images/home-help-search.jpg",
     body: "Get found on Google, and get named when customers ask AI. I audit how your business shows up in both, fix what is wrong, and keep it right as the answers change.",
   },
@@ -132,8 +170,11 @@ export default function HomeClient({
                 initial={{ opacity: 0, y: 30 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-                className="font-display font-extrabold leading-[0.9] tracking-tighter text-white"
-                style={{ fontSize: "clamp(64px, 11vw, 152px)" }}
+                className="font-extrabold leading-[0.9] tracking-tighter text-white"
+                style={{
+                  fontSize: "clamp(64px, 11vw, 152px)",
+                  fontFamily: `${playfair.style.fontFamily}, Georgia, serif`,
+                }}
               >
                 RASHAD
                 <br />
@@ -174,13 +215,13 @@ export default function HomeClient({
               >
                 <a
                   href="#projects"
-                  className="inline-flex items-center gap-2 bg-orange text-background font-mono text-xs font-bold px-5 py-2.5 rounded-lg tracking-wide hover:bg-orange/90 transition-colors"
+                  className="inline-flex items-center gap-2 bg-orange text-background font-mono text-xs font-bold px-5 py-2.5 rounded-none tracking-wide hover:bg-orange/90 transition-colors"
                 >
                   View My Work
                 </a>
                 <a
                   href="mailto:rabdulsalaam@gmail.com"
-                  className="inline-flex items-center gap-2 border border-[hsl(var(--border-subtle))] text-muted-foreground font-mono text-xs px-5 py-2.5 rounded-lg tracking-wide hover:border-white/30 hover:text-white transition-colors"
+                  className="inline-flex items-center gap-2 border border-[hsl(var(--border-subtle))] text-muted-foreground font-mono text-xs px-5 py-2.5 rounded-none tracking-wide hover:border-white/30 hover:text-white transition-colors"
                 >
                   <Mail className="w-3.5 h-3.5" />
                   Get in Touch
@@ -281,10 +322,9 @@ export default function HomeClient({
             viewport={{ once: true, margin: "-80px" }}
             transition={{ duration: 0.5 }}
           >
-            <h2 className="font-display font-bold text-4xl md:text-5xl text-white mb-10 leading-tight">
-              What I
-              <br />
-              <span className="text-orange">do.</span>
+            <Eyebrow n="01" className="mb-4">What I do</Eyebrow>
+            <h2 style={serif} className="font-bold text-4xl md:text-5xl text-white mb-10 leading-tight">
+              What I <span className="text-orange italic">do.</span>
             </h2>
           </motion.div>
 
@@ -292,7 +332,7 @@ export default function HomeClient({
             {HELP_AREAS.map((area) => (
               <div
                 key={area.title}
-                className="bento-card bg-[hsl(var(--surface))] rounded-xl overflow-hidden"
+                className="bento-card bg-[hsl(var(--surface))] rounded-none overflow-hidden"
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
@@ -301,12 +341,18 @@ export default function HomeClient({
                   className="h-44 w-full object-cover"
                 />
                 <div className="p-6">
-                  <h3 className="font-display text-lg font-semibold text-white">
+                  <h3 style={serif} className="text-lg font-semibold text-white">
                     {area.title}
                   </h3>
                   <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                     {area.body}
                   </p>
+                  <a
+                    href={area.href}
+                    className="mt-4 inline-block font-mono text-xs text-orange tracking-widest uppercase hover:text-foreground transition-colors"
+                  >
+                    {area.linkText} →
+                  </a>
                 </div>
               </div>
             ))}
@@ -326,10 +372,9 @@ export default function HomeClient({
             viewport={{ once: true, margin: "-80px" }}
             transition={{ duration: 0.5 }}
           >
-            <h2 className="font-display font-bold text-4xl md:text-5xl text-white mb-3 leading-tight">
-              Selected
-              <br />
-              <span className="text-orange">work.</span>
+            <Eyebrow n="02" className="mb-4">Selected work</Eyebrow>
+            <h2 style={serif} className="font-bold text-4xl md:text-5xl text-white mb-3 leading-tight">
+              Selected <span className="text-orange italic">work.</span>
             </h2>
             <p className="text-muted-foreground mb-10 max-w-lg">
               Live products in the real world, and concept sites that show what
@@ -358,10 +403,9 @@ export default function HomeClient({
               viewport={{ once: true, margin: "-80px" }}
               transition={{ duration: 0.5 }}
             >
-              <h2 className="font-display font-bold text-4xl md:text-5xl text-white mb-3 leading-tight">
-                Latest
-                <br />
-                <span className="text-orange">writing.</span>
+              <Eyebrow n="03" className="mb-4">Latest writing</Eyebrow>
+              <h2 style={serif} className="font-bold text-4xl md:text-5xl text-white mb-3 leading-tight">
+                Latest <span className="text-orange italic">writing.</span>
               </h2>
               <p className="text-muted-foreground mb-10 max-w-lg">
                 Plain-English writing for practice owners: getting found,
@@ -376,14 +420,14 @@ export default function HomeClient({
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.4 }}
-              className="bento-card group flex flex-col sm:flex-row gap-6 sm:gap-8 bg-[hsl(var(--surface))] rounded-xl p-5 sm:p-6 max-w-3xl"
+              className="bento-card group flex flex-col sm:flex-row gap-6 sm:gap-8 bg-[hsl(var(--surface))] rounded-none p-5 sm:p-6 max-w-3xl"
             >
               {latestPost.image && (
                 <img
                   src={latestPost.image}
                   alt=""
                   loading="lazy"
-                  className="w-full sm:w-48 shrink-0 aspect-square object-cover rounded-lg border border-white/10"
+                  className="w-full sm:w-48 shrink-0 aspect-square object-cover rounded-none border border-white/10"
                 />
               )}
               <div className="flex flex-col justify-center min-w-0">
@@ -393,7 +437,7 @@ export default function HomeClient({
                     : ""}
                   {latestPost.dateLabel} · {latestPost.readMinutes} min read
                 </p>
-                <h3 className="mt-2 font-display text-xl md:text-2xl font-semibold text-white group-hover:text-orange transition-colors">
+                <h3 style={serif} className="mt-2 text-xl md:text-2xl font-semibold text-white group-hover:text-orange transition-colors">
                   {latestPost.title}
                 </h3>
                 <p className="mt-3 text-sm leading-6 text-muted-foreground">
@@ -427,21 +471,20 @@ export default function HomeClient({
             viewport={{ once: true, margin: "-80px" }}
             transition={{ duration: 0.5 }}
           >
-            <h2 className="font-display font-bold text-4xl md:text-5xl text-white mb-10 leading-tight">
-              Let's
-              <br />
-              <span className="text-orange">talk.</span>
+            <Eyebrow n="04" className="mb-4">Let's talk</Eyebrow>
+            <h2 style={serif} className="font-bold text-4xl md:text-5xl text-white mb-10 leading-tight">
+              Let's <span className="text-orange italic">talk.</span>
             </h2>
           </motion.div>
 
-          <div className="bento-card bg-[hsl(var(--surface))] rounded-xl p-6 md:p-8 mb-10">
+          <div className="bento-card bg-[hsl(var(--surface))] rounded-none p-6 md:p-8 mb-10">
             <div className="grid items-start gap-8 md:grid-cols-[auto_1fr]">
               <div className="flex flex-col items-center md:items-start">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src="/images/about-headshot-bw.webp"
                   alt="Rashad Salaam"
-                  className="h-44 w-44 rounded-full border border-white/10 object-cover md:h-52 md:w-52"
+                  className="h-44 w-44 rounded-none border border-white/10 object-cover md:h-52 md:w-52"
                 />
                 <p className="mt-4 text-center text-sm italic text-muted-foreground md:text-left">
                   Builder · Operator · Partner
@@ -479,7 +522,7 @@ export default function HomeClient({
           <div className="flex flex-wrap gap-4 items-center mb-8">
             <a
               href="/book"
-              className="inline-flex items-center gap-2 bg-orange text-background font-mono text-xs font-bold px-6 py-3 rounded-lg tracking-wide hover:bg-orange/90 transition-colors"
+              className="inline-flex items-center gap-2 bg-orange text-background font-mono text-xs font-bold px-6 py-3 rounded-none tracking-wide hover:bg-orange/90 transition-colors"
             >
               Book a call →
             </a>

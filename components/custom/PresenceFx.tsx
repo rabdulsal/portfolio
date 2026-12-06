@@ -89,10 +89,14 @@ export function ParallaxImage({
   src,
   alt,
   className = "",
+  bare = false,
 }: {
   src: string;
   alt: string;
   className?: string;
+  // bare: no border of its own — for cells inside a card that already
+  // carries the border (the /book why-me photo).
+  bare?: boolean;
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
@@ -105,7 +109,7 @@ export function ParallaxImage({
   return (
     <div
       ref={ref}
-      className={`relative overflow-hidden rounded-lg border border-foreground/10 ${className}`}
+      className={`relative overflow-hidden ${bare ? "" : "rounded-none border border-foreground/10"} ${className}`}
     >
       <motion.img
         src={src}
@@ -135,6 +139,24 @@ export function ScanBar() {
           transition={{ duration: 3, repeat: Infinity, ease: "linear" }}
         />
       )}
+    </div>
+  );
+}
+
+export function BeamFrame({ children }: { children: ReactNode }) {
+  const reduce = useReducedMotion();
+  return (
+    <div className="relative overflow-hidden rounded-none">
+      <div aria-hidden="true" className="absolute inset-0 bg-foreground/10" />
+      {reduce ? null : (
+        <motion.div
+          aria-hidden="true"
+          className="absolute inset-[-150%] bg-[conic-gradient(from_0deg,transparent_0deg,transparent_260deg,rgba(249,115,22,0.55)_305deg,rgba(255,176,102,0.95)_335deg,transparent_360deg)]"
+          animate={{ rotate: 360 }}
+          transition={{ duration: 6, repeat: Infinity, ease: "linear" }}
+        />
+      )}
+      <div className="relative m-px bg-background p-6 md:p-8">{children}</div>
     </div>
   );
 }

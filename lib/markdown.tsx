@@ -1,4 +1,12 @@
 import React from 'react';
+import { Playfair_Display } from 'next/font/google';
+
+const playfair = Playfair_Display({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700', '800', '900'],
+  style: ['normal', 'italic'],
+});
+const serif = { fontFamily: `${playfair.style.fontFamily}, Georgia, serif` };
 
 /**
  * Minimal, dependency-free Markdown renderer for blog posts.
@@ -36,7 +44,7 @@ function renderInline(text: string, kp: string): React.ReactNode[] {
       out.push(
         <code
           key={key}
-          className="font-mono text-[0.9em] rounded bg-white/10 px-1.5 py-0.5"
+          className="font-mono text-[0.9em] rounded-none bg-foreground/10 px-1.5 py-0.5"
         >
           {m[2]}
         </code>
@@ -54,7 +62,7 @@ function renderInline(text: string, kp: string): React.ReactNode[] {
           src={m[4]}
           alt={m[3]}
           loading="lazy"
-          className="my-8 w-full rounded-xl border border-white/10"
+          className="my-8 w-full rounded-none border border-foreground/10"
         />
       );
     } else if (m[6] !== undefined) {
@@ -72,7 +80,7 @@ function renderInline(text: string, kp: string): React.ReactNode[] {
       );
     } else if (m[7] !== undefined) {
       out.push(
-        <strong key={key} className="font-semibold text-white">
+        <strong key={key} className="font-semibold text-foreground">
           {renderInline(m[7], key)}
         </strong>
       );
@@ -197,12 +205,12 @@ export function Markdown({ source }: { source: string }) {
             const id = slugifyHeading(b.text);
             const cls =
               b.level === 2
-                ? 'font-display text-2xl md:text-3xl font-semibold text-white mt-16 mb-5 scroll-mt-24'
+                ? 'text-2xl md:text-3xl font-semibold mt-16 mb-5 scroll-mt-24'
                 : b.level === 3
-                ? 'font-display text-xl font-semibold text-white mt-12 mb-4 scroll-mt-24'
-                : 'font-display text-lg font-semibold text-white mt-10 mb-3 scroll-mt-24';
+                ? 'text-xl font-semibold mt-12 mb-4 scroll-mt-24'
+                : 'text-lg font-semibold mt-10 mb-3 scroll-mt-24';
             const Tag = (`h${b.level}`) as 'h2' | 'h3' | 'h4';
-            return <Tag key={k} id={id} className={cls}>{renderInline(b.text, k)}</Tag>;
+            return <Tag key={k} id={id} style={serif} className={cls}>{renderInline(b.text, k)}</Tag>;
           }
           case 'p':
             return (
@@ -229,7 +237,7 @@ export function Markdown({ source }: { source: string }) {
             return (
               <pre
                 key={k}
-                className="my-6 overflow-x-auto rounded-xl border border-white/10 bg-surface p-4 font-mono text-sm leading-6"
+                className="my-6 overflow-x-auto rounded-none border border-foreground/10 bg-surface p-4 font-mono text-sm leading-6"
               >
                 <code>{b.text}</code>
               </pre>
@@ -244,10 +252,10 @@ export function Markdown({ source }: { source: string }) {
               </blockquote>
             );
           case 'hr':
-            return <hr key={k} className="my-10 border-white/10" />;
+            return <hr key={k} className="my-10 border-foreground/10" />;
           case 'table':
             return (
-              <div key={k} className="my-8 overflow-x-auto rounded-xl border border-white/10">
+              <div key={k} className="my-8 overflow-x-auto rounded-none border border-foreground/10">
                 <table className="w-full text-left text-sm">
                   <thead className="bg-surface font-mono text-xs uppercase tracking-widest text-muted-foreground">
                     <tr>
@@ -256,7 +264,7 @@ export function Markdown({ source }: { source: string }) {
                       ))}
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-white/10">
+                  <tbody className="divide-y divide-foreground/10">
                     {b.rows.map((r, ri) => (
                       <tr key={ri}>
                         {r.map((c, ci) => (

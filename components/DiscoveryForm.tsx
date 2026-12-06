@@ -1,6 +1,14 @@
 'use client';
 
 import { useState } from 'react';
+import { Playfair_Display } from 'next/font/google';
+
+const playfair = Playfair_Display({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700', '800', '900'],
+  style: ['normal', 'italic'],
+});
+const serif = { fontFamily: `${playfair.style.fontFamily}, Georgia, serif` };
 
 // Free 30-minute discovery call (Calendly Catch-up Call event).
 // Flow: a short form about the practice, stored through the site's
@@ -19,7 +27,7 @@ const PRACTICE_TYPES = [
 const labelClass =
   'font-mono text-[11px] tracking-widest uppercase text-muted-foreground';
 const inputClass =
-  'mt-2 w-full rounded-lg border border-foreground/15 bg-background px-4 py-3 text-foreground placeholder:text-muted-foreground focus:border-orange focus:outline-none';
+  'mt-2 w-full rounded-none border border-foreground/15 bg-background px-4 py-3 text-foreground placeholder:text-muted-foreground focus:border-orange focus:outline-none';
 
 export default function DiscoveryForm() {
   const [sent, setSent] = useState(false);
@@ -70,7 +78,7 @@ export default function DiscoveryForm() {
   if (sent) {
     return (
       <div className="mt-6">
-        <h3 className="font-display text-xl font-semibold">
+        <h3 style={serif} className="text-xl font-semibold">
           Thank you. Now pick a time.
         </h3>
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
@@ -78,7 +86,7 @@ export default function DiscoveryForm() {
           free Web Presence Assessment, so we start with how your business
           shows up on Google and in AI answers.
         </p>
-        <div className="mt-5 overflow-hidden rounded-xl border border-foreground/10">
+        <div className="mt-5 overflow-hidden rounded-none border border-foreground/10">
           <iframe
             src={DISCOVERY_URL}
             title="Book a free discovery call"
@@ -196,7 +204,7 @@ export default function DiscoveryForm() {
       <button
         type="submit"
         disabled={sending}
-        className="mt-2 rounded-full bg-orange px-6 py-3 font-mono text-xs tracking-widest uppercase text-white transition hover:opacity-90 disabled:opacity-50"
+        className="mt-2 rounded-none bg-orange px-6 py-3 font-mono text-xs tracking-widest uppercase text-white transition hover:opacity-90 disabled:opacity-50"
       >
         {sending ? 'Sending...' : 'Continue to booking →'}
       </button>

@@ -40,7 +40,7 @@ export function Panel({
 }) {
   return (
     <div
-      className={`rounded-lg border border-foreground/10 bg-background p-6 md:p-8 ${className}`}
+      className={`rounded-none border border-foreground/10 bg-background p-6 md:p-8 ${className}`}
     >
       {children}
     </div>
@@ -58,7 +58,7 @@ export function Card({
 }) {
   return (
     <div
-      className={`rounded-lg border ${
+      className={`rounded-none border ${
         accent ? "border-orange/30" : "border-foreground/10"
       } bg-background/95 p-6 backdrop-blur-md md:p-8 ${className}`}
     >
@@ -76,7 +76,7 @@ export function Notice({
 }) {
   return (
     <div
-      className={`rounded-lg border border-orange/30 bg-orange/5 p-5 ${className}`}
+      className={`rounded-none border border-orange/30 bg-orange/5 p-5 ${className}`}
     >
       {children}
     </div>

@@ -12,7 +12,7 @@ const LOGO =
 // One nav for the whole site. Section links point at the homepage anchors
 // so they work from every page, not just the homepage.
 const LINKS = [
-  { label: "Projects", href: "/#projects" },
+  { label: "Tools", href: "/tools" },
   { label: "Blog", href: "/blog/" },
   { label: "Services", href: "/services" },
   { label: "Book", href: "/book" },
@@ -33,6 +33,7 @@ export default function SiteNav({ variant = "sticky" }: { variant?: "sticky" | "
   const navBg = useTransform(scrollY, [0, 80], [clear, solid] as string[]);
 
   const isActive = (label: string) =>
+    (label === "Tools" && pathname.startsWith("/tools")) ||
     (label === "Blog" && pathname.startsWith("/blog")) ||
     (label === "Services" &&
       (pathname.startsWith("/services") || pathname.startsWith("/aeo"))) ||

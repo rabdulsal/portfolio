@@ -8,7 +8,7 @@ export type FaqItem = { q: string; a: string };
 
 export const SKEPTIC_FAQS: FaqItem[] = [
   {
-    q: "Who have you done this for — and can I see it?",
+    q: "Who have you done this for and can I see it?",
     a: "A decade-plus building apps and web systems for a large academic medical system, plus shipped work of my own you can touch today: PrepRally in the App Store and the Boss Man live demo. My small-practice work is shown as labeled concept sites, so you can see exactly what yours would look like before you pay for anything.",
   },
   {
@@ -55,7 +55,7 @@ export const SERVICE_FAQS: FaqItem[] = [
     a: "Less than you'd think: your logo if you have one, the facts about your practice, and one person who can answer questions. I handle the rest.",
   },
   {
-    q: "What happens after launch — am I on my own?",
+    q: "What happens after launch? Am I on my own?",
     a: "No. Care plans start at $249 a month: updates, checks, and someone watching how you show up on Google and in AI answers. Or take the keys and drive it yourself — the site is yours either way.",
   },
   {

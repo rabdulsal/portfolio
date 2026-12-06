@@ -11,7 +11,6 @@ import {
   Reveal,
   CountUp,
   ParallaxImage,
-  ScanBar,
 } from "@/components/custom/PresenceFx";
 
 // Specimen A house style (decided 2026-12-05): Playfair Display headlines,
@@ -116,11 +115,20 @@ const BRANCHES: {
       {
         name: "Missed Call Leak",
         line: "What unanswered calls cost you each month, in appointments.",
+        href: "/tools/missed-call-leak",
+        cta: "Run the calculator",
       },
-      { name: "No-Show Cost", line: "What empty chairs cost you each month." },
+      {
+        name: "No-Show Cost",
+        line: "What empty chairs cost you each month.",
+        href: "/tools/no-show-cost",
+        cta: "Run the calculator",
+      },
       {
         name: "Recall & Reactivation",
         line: "What your quiet patient list is worth if you ask it back.",
+        href: "/tools/recall-reactivation",
+        cta: "Run the calculator",
       },
     ],
   },
@@ -144,7 +152,7 @@ const BRANCHES: {
     index: "03",
     eyebrow: "AEO",
     heading: "Named when customers ask AI.",
-    body: "Customers ask ChatGPT and Google&apos;s AI one question and take the names it gives. Getting named runs on a loop: profile, reviews, citations, booking. It is kept current, not done once.",
+    body: "Customers ask AI and LLMs one question then go with the results. Getting named runs on a loop: profile, reviews, citations, booking. It is kept current, not done once.",
     image: "/images/presence-aeo-shoulder3.jpg",
     alt: "Two people at a front desk looking at a large monitor showing a search for the best lawyers in South Jersey, a results list on the left and a map with pins on the right",
     tools: [
@@ -243,9 +251,6 @@ export default function PresencePage() {
                 ))}
               </div>
             </Reveal>
-          </div>
-          <div className="mx-auto max-w-6xl px-6">
-            <ScanBar />
           </div>
         </div>
 
@@ -366,6 +371,12 @@ export default function PresencePage() {
                       </Reveal>
                     ))}
                   </div>
+                  <Link
+                    href={b.id === "web" ? "/web-design" : b.id === "seo" ? "/seo" : "/aeo"}
+                    className="mt-6 inline-block font-mono text-xs tracking-widest text-orange uppercase hover:underline"
+                  >
+                    Explore {b.eyebrow} →
+                  </Link>
                 </Reveal>
                 <Reveal delay={0.1}>
                   <ParallaxImage

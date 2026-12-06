@@ -1,12 +1,20 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import { Playfair_Display } from 'next/font/google';
 import BlogShell from '@/components/custom/BlogShell';
 import BlogConceptCarousel from '@/components/custom/BlogConceptCarousel';
 import { Markdown } from '@/lib/markdown';
 import {
   SITE_URL, absoluteImage, formatDate, getAllPosts, getPost, postUrl,
 } from '@/lib/blog';
+
+const playfair = Playfair_Display({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700', '800', '900'],
+  style: ['normal', 'italic'],
+});
+const serif = { fontFamily: `${playfair.style.fontFamily}, Georgia, serif` };
 
 // Slugs render on demand in every environment and the result is cached for
 // 5 minutes (ISR), so a sheet-driven post goes live shortly after its sheet
@@ -97,7 +105,7 @@ export default async function BlogPost({ params }: { params: { slug: string } })
       <article className="max-w-6xl mx-auto px-6 pt-12">
         <Link
           href="/blog/"
-          className="font-mono text-xs tracking-widest uppercase text-muted-foreground hover:text-white"
+          className="font-mono text-xs tracking-widest uppercase text-muted-foreground hover:text-foreground"
         >
           ← All posts
         </Link>
@@ -106,7 +114,7 @@ export default async function BlogPost({ params }: { params: { slug: string } })
           {post.series ? `${post.series}${post.seriesNumber ? ` · No. ${post.seriesNumber}` : ''}` : 'Blog'}
           {post.status === 'draft' && ' · DRAFT (dev only)'}
         </p>
-        <h1 className="mt-3 font-display text-3xl md:text-5xl font-semibold leading-tight text-white">
+        <h1 style={serif} className="mt-3 text-3xl md:text-5xl font-semibold leading-tight">
           {post.title}
         </h1>
         <p className="mt-5 font-mono text-[11px] tracking-widest uppercase text-muted-foreground">
@@ -120,7 +128,7 @@ export default async function BlogPost({ params }: { params: { slug: string } })
           <img
             src={post.featuredImage}
             alt=""
-            className="mt-10 w-full rounded-xl border border-white/10"
+            className="mt-10 w-full rounded-none border border-foreground/10"
           />
         ) : null}
 
@@ -129,25 +137,25 @@ export default async function BlogPost({ params }: { params: { slug: string } })
         </div>
 
         {post.status === 'published' && (
-          <aside className="mt-14 mb-4 border-t border-white/10 pt-8">
+          <aside className="mt-14 mb-4 border-t border-foreground/10 pt-8">
             <p className="font-mono text-[11px] tracking-widest uppercase text-orange">
               {cta.label}
             </p>
-            <h2 className="mt-3 font-display text-2xl font-semibold text-white">
+            <h2 style={serif} className="mt-3 text-2xl font-semibold">
               {cta.title}
             </h2>
             <p className="mt-3 leading-relaxed text-muted-foreground">{cta.body}</p>
             {cta.href.startsWith('http') ? (
               <a
                 href={cta.href}
-                className="mt-5 inline-block font-mono text-xs tracking-widest uppercase text-orange hover:text-white"
+                className="mt-5 inline-block font-mono text-xs tracking-widest uppercase text-orange hover:text-foreground"
               >
                 {cta.linkText}
               </a>
             ) : (
               <Link
                 href={cta.href}
-                className="mt-5 inline-block font-mono text-xs tracking-widest uppercase text-orange hover:text-white"
+                className="mt-5 inline-block font-mono text-xs tracking-widest uppercase text-orange hover:text-foreground"
               >
                 {cta.linkText}
               </Link>

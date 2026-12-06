@@ -1,7 +1,21 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
+import {
+  motion,
+  AnimatePresence,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+} from "framer-motion";
+import { Playfair_Display } from "next/font/google";
+
+const playfair = Playfair_Display({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800", "900"],
+  style: ["normal", "italic"],
+});
+const serif = { fontFamily: `${playfair.style.fontFamily}, Georgia, serif` };
 
 const STATS: {
   value: string;
@@ -44,6 +58,16 @@ const STATS: {
 export default function AeoStats() {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
+  const reduce = useReducedMotion();
+  // Image parallax: the photo drifts inside its frame as the section
+  // crosses the viewport (the image is scaled up so the drift never
+  // exposes an edge).
+  const sectionRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start end", "end start"],
+  });
+  const imgY = useTransform(scrollYProgress, [0, 1], [-24, 24]);
 
   useEffect(() => {
     if (paused) return;
@@ -55,6 +79,7 @@ export default function AeoStats() {
 
   return (
     <div
+      ref={sectionRef}
       className="mb-16 pt-[6.5rem] pb-20 md:pt-[8.5rem] md:pb-28"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
@@ -69,16 +94,16 @@ export default function AeoStats() {
             transition={{ duration: 0.45 }}
             className="grid w-full grid-cols-1 items-center gap-10 md:grid-cols-2 md:gap-14"
           >
-            <div className="relative min-h-80 overflow-hidden rounded-lg border border-foreground/10 md:min-h-[420px]">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
+            <div className="relative min-h-80 overflow-hidden rounded-none border border-foreground/10 md:min-h-[420px]">
+              <motion.img
                 src={s.image}
                 alt={s.alt}
-                className="absolute inset-0 h-full w-full object-cover object-center"
+                style={{ y: reduce ? 0 : imgY }}
+                className="absolute inset-0 h-full w-full scale-[1.12] object-cover object-center"
               />
             </div>
             <div className="flex flex-col items-center gap-6 text-center md:items-start md:text-left">
-              <span className="font-display text-7xl font-bold leading-none text-orange tabular-nums md:text-8xl lg:text-9xl">
+              <span style={serif} className="text-7xl font-bold leading-none text-orange tabular-nums md:text-8xl lg:text-9xl">
                 {s.value}
               </span>
               <span className="max-w-md text-lg leading-snug text-muted-foreground md:text-xl">

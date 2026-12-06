@@ -17,7 +17,18 @@ export default function FaqAccordion({ items }: { items: FaqItem[] }) {
       {items.map((item, i) => {
         const isOpen = open === i;
         return (
-          <div key={item.q} className="border-t border-foreground/10">
+          <motion.div
+            key={item.q}
+            className="border-t border-foreground/10"
+            initial={{ opacity: 0, y: reduce ? 0 : 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-40px" }}
+            transition={{
+              duration: 0.45,
+              delay: reduce ? 0 : Math.min(i * 0.06, 0.3),
+              ease: "easeOut",
+            }}
+          >
             <button
               type="button"
               onClick={() => setOpen(isOpen ? null : i)}
@@ -49,7 +60,7 @@ export default function FaqAccordion({ items }: { items: FaqItem[] }) {
                 </motion.div>
               )}
             </AnimatePresence>
-          </div>
+          </motion.div>
         );
       })}
     </div>
