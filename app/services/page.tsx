@@ -7,11 +7,7 @@ import GuideSignupForm from "@/components/custom/GuideSignupForm";
 import FaqAccordion from "@/components/custom/FaqAccordion";
 import { ALL_FAQS } from "@/components/custom/faqs";
 import { WavesBackdrop, Panel, Card } from "@/components/custom/surfaces";
-import {
-  Reveal,
-  CountUp,
-  ParallaxImage,
-} from "@/components/custom/PresenceFx";
+import { Reveal, CountUp, ParallaxImage } from "@/components/custom/PresenceFx";
 
 // Specimen A house style (decided 2026-12-05): Playfair Display headlines,
 // sharp square buttons, eyebrows as rule + numeral + tracked caps.
@@ -290,7 +286,7 @@ export default function PresencePage() {
                     style={serif}
                     className="mb-4 text-3xl font-bold md:text-4xl"
                   >
-                    One check. All three parts.
+                    One check. Three metrics.
                   </h2>
                   <p className="mb-4 text-sm leading-relaxed text-muted-foreground">
                     One report that shows your practice the way your next
@@ -316,7 +312,7 @@ export default function PresencePage() {
                     Quick check
                   </p>
                   <h3 style={serif} className="mb-2 text-xl font-semibold">
-                    See what the AI says about you
+                    See what AI says about you
                   </h3>
                   <p className="mb-6 text-sm leading-relaxed text-muted-foreground">
                     Type your company name. A live AI answers the same question
@@ -372,7 +368,13 @@ export default function PresencePage() {
                     ))}
                   </div>
                   <Link
-                    href={b.id === "web" ? "/web-design" : b.id === "seo" ? "/seo" : "/aeo"}
+                    href={
+                      b.id === "web"
+                        ? "/web-design"
+                        : b.id === "seo"
+                          ? "/seo"
+                          : "/aeo"
+                    }
                     className="mt-6 inline-block font-mono text-xs tracking-widest text-orange uppercase hover:underline"
                   >
                     Explore {b.eyebrow} →
@@ -440,7 +442,7 @@ export default function PresencePage() {
                   </p>
                   <div className="mt-6 flex items-center gap-1.5 rounded-full bg-[#3a1a2c] px-4 py-2.5 text-[#f5ead9] shadow-[inset_0_2px_8px_rgba(0,0,0,0.55),inset_0_-1px_0_rgba(255,255,255,0.07)]">
                     <span className="text-xs">
-                      best dentist in Philadelphia
+                      Best dentist in Philadelphia
                     </span>
                   </div>
                   <div className="mt-4 rounded-md bg-[#3a1a2c] p-3.5 shadow-[inset_0_2px_8px_rgba(0,0,0,0.55),inset_0_-1px_0_rgba(255,255,255,0.07)]">

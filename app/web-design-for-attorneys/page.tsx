@@ -3,9 +3,9 @@ import IndustryPage from "@/components/custom/IndustryPage";
 import { INDUSTRY_FAQ_CORE, ATTORNEY_FAQ } from "@/components/custom/faqs";
 
 export const metadata: Metadata = {
-  title: "Web Design & AI for Attorneys | Rashad Media",
+  title: "Web Design & AI for Attorneys | Salaam Solutions",
   description:
-    "Websites, online consultation booking, and AI search optimization for solo and small law practices in the Philadelphia area. Built and cared for by Rashad Media.",
+    "Websites, online consultation booking, and AI search optimization for solo and small law practices in the Philadelphia area. Built and cared for by Salaam Solutions.",
 };
 
 export default function Page() {
@@ -15,7 +15,7 @@ export default function Page() {
         industry: "Attorneys",
         headline: "A website that respects how clients pick attorneys.",
         intro:
-          "People hiring a lawyer are usually stressed, searching at night, and comparing three firms at once. They want your fees, your focus, and a way to book without calling. Rashad Media builds law practice websites that answer all three.",
+          "People hiring a lawyer are usually stressed, searching at night, and comparing three firms at once. They want your fees, your focus, and a way to book without calling. Salaam Solutions builds law practice websites that answer all three.",
         pains: [
           "Most clients want to book a consultation online. Few small firms offer it.",
           "Fees are hidden, so visitors assume the worst and leave.",

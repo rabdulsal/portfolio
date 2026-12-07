@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import BlogShell from "@/components/custom/BlogShell";
 
 export const metadata: Metadata = {
-  title: "Client Agreement | Rashad Media",
+  title: "Client Agreement | Salaam Solutions",
   description:
-    "The Rashad Media client agreement, in plain language: what is built, what it costs in three payments, and the terms both sides work under.",
+    "The Salaam Solutions client agreement, in plain language: what is built, what it costs in three payments, and the terms both sides work under.",
   robots: { index: false, follow: false },
 };
 
@@ -57,14 +57,13 @@ export default function AgreementPage() {
     <BlogShell>
       <main className="mx-auto max-w-3xl px-6 pt-12 pb-20">
         <p className="font-mono text-[11px] tracking-widest uppercase text-orange">
-          Rashad Media · Client Agreement · Draft
+          Salaam Solutions · Client Agreement · Draft
         </p>
         <h1 className="mt-3 font-display text-3xl font-semibold leading-tight text-white md:text-5xl">
           Working together, in writing
         </h1>
         <p className="mt-5 leading-relaxed text-muted-foreground">
-          This agreement is between Salaam Solutions LLC, doing business as
-          Rashad Media, and your business. It says what gets built, what it
+          This agreement is between Salaam Solutions LLC and your business. It says what gets built, what it
           costs, and what each side owes the other, in plain language, before
           any money moves. It is a working draft for review, not legal advice,
           and it gets an attorney&apos;s pass before anyone signs.
@@ -211,7 +210,7 @@ export default function AgreementPage() {
             </div>
             <div>
               <p className="font-mono text-[11px] tracking-widest uppercase text-muted-foreground">
-                For Salaam Solutions LLC, dba Rashad Media
+                For Salaam Solutions LLC
               </p>
               <div className="mt-10 border-b border-white/20" />
               <p className="mt-2 text-sm text-muted-foreground">

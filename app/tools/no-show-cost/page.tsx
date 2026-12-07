@@ -18,7 +18,7 @@ import { Reveal, ParallaxImage } from "@/components/custom/PresenceFx";
 import FullPictureFix from "@/components/custom/FullPictureFix";
 
 export const metadata: Metadata = {
-  title: "No-Show Cost Calculator — Rashad Media",
+  title: "No-Show Cost Calculator — Salaam Solutions",
   description:
     "Add up what no-shows and late cancellations cost your practice each month. Empty appointments. Held hours. Real dollars, on your own numbers.",
 };

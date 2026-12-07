@@ -39,7 +39,7 @@ export default function IndustryPage({ data }: { data: IndustryData }) {
       </div>
       <main className="relative z-10 mx-auto max-w-6xl px-6 pt-12 pb-20">
         <p className="font-mono text-[11px] tracking-widest uppercase text-orange">
-          Rashad Media · For {data.industry}
+          Salaam Solutions · For {data.industry}
         </p>
         <h1 className="mt-3 font-display text-3xl font-semibold leading-tight md:text-5xl">
           {data.headline}
@@ -81,7 +81,7 @@ export default function IndustryPage({ data }: { data: IndustryData }) {
               ))}
             </ul>
             <p className="mt-6 border-t border-foreground/10 pt-4 text-sm text-muted-foreground">
-              {data.conceptName} is a concept site built by Rashad Media to show
+              {data.conceptName} is a concept site built by Salaam Solutions to show
               what is possible. It is a demonstration, not a client.
             </p>
           </Panel>

@@ -4,9 +4,9 @@ import BlogShell from "@/components/custom/BlogShell";
 import { WavesBackdrop, Panel, Card } from "@/components/custom/surfaces";
 
 export const metadata: Metadata = {
-  title: "Pricing | Rashad Media",
+  title: "Pricing | Salaam Solutions",
   description:
-    "What Rashad Media work costs: web design, AI consulting, and search optimization for local practices, priced plainly.",
+    "What Salaam Solutions work costs: web design, AI consulting, and search optimization for local practices, priced plainly.",
   robots: { index: false, follow: false },
 };
 
@@ -52,7 +52,7 @@ export default function SecretPricingPage() {
       <WavesBackdrop />
       <main className="relative z-10 mx-auto max-w-6xl px-6 pt-12 pb-20">
         <p className="font-mono text-[11px] tracking-widest uppercase text-orange">
-          Rashad Media · Pricing
+          Salaam Solutions · Pricing
         </p>
         <h1 className="mt-3 font-display text-4xl font-bold leading-tight md:text-5xl">
           What it

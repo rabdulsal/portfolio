@@ -4,7 +4,7 @@ import { WavesBackdrop, Panel } from "@/components/custom/surfaces";
 
 export const metadata: Metadata = {
   title: "Privacy Policy | Rashad Salaam",
-  description: "How Rashad Media (Salaam Solutions LLC) collects and uses information from this website.",
+  description: "How Salaam Solutions LLC collects and uses information from this website.",
 };
 
 const SECTIONS = [
@@ -42,9 +42,8 @@ export default function PrivacyPage() {
           Privacy Policy
         </h1>
         <p className="mt-4 leading-relaxed text-muted-foreground">
-          Rashad Media is a trade name of Salaam Solutions LLC. This page
-          explains, in plain language, what this website collects and what
-          happens to it.
+          This page explains, in plain language, what this website collects
+          and what happens to it.
         </p>
         <Panel className="mt-10">
           <div className="space-y-8">

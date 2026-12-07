@@ -3,9 +3,9 @@ import IndustryPage from "@/components/custom/IndustryPage";
 import { INDUSTRY_FAQ_CORE, MEDSPA_FAQ } from "@/components/custom/faqs";
 
 export const metadata: Metadata = {
-  title: "Web Design & AI for Med Spas | Rashad Media",
+  title: "Web Design & AI for Med Spas | Salaam Solutions",
   description:
-    "Websites, online booking, and AI search optimization for med spas in the Philadelphia area. Built and cared for by Rashad Media.",
+    "Websites, online booking, and AI search optimization for med spas in the Philadelphia area. Built and cared for by Salaam Solutions.",
 };
 
 export default function Page() {
@@ -15,7 +15,7 @@ export default function Page() {
         industry: "Med Spas",
         headline: "Booking that feels as good as the treatment.",
         intro:
-          "Med spa clients shop on their phones, often at night, and they expect to book in the moment. If the moment passes, so does the client. Rashad Media builds med spa websites where choosing a treatment and booking it are the same motion.",
+          "Med spa clients shop on their phones, often at night, and they expect to book in the moment. If the moment passes, so does the client. Salaam Solutions builds med spa websites where choosing a treatment and booking it are the same motion.",
         pains: [
           "Clients want to book from their phones. Very few med spas let them finish the booking there.",
           "Treatments are listed, but prices and next steps are a phone call away.",

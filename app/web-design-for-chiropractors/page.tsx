@@ -3,9 +3,9 @@ import IndustryPage from "@/components/custom/IndustryPage";
 import { INDUSTRY_FAQ_CORE, CHIROPRACTOR_FAQ } from "@/components/custom/faqs";
 
 export const metadata: Metadata = {
-  title: "Web Design & AI for Chiropractors | Rashad Media",
+  title: "Web Design & AI for Chiropractors | Salaam Solutions",
   description:
-    "Websites, online booking, and AI search optimization for chiropractic practices in the Philadelphia area. Built and cared for by Rashad Media.",
+    "Websites, online booking, and AI search optimization for chiropractic practices in the Philadelphia area. Built and cared for by Salaam Solutions.",
 };
 
 export default function Page() {
@@ -15,7 +15,7 @@ export default function Page() {
         industry: "Chiropractors",
         headline: "New patients book when it hurts, not during office hours.",
         intro:
-          "Someone throws out their back on a Sunday. They search, they compare, and they book with whoever makes it easiest. Rashad Media builds chiropractic websites that are ready for that moment, and keeps them ready.",
+          "Someone throws out their back on a Sunday. They search, they compare, and they book with whoever makes it easiest. Salaam Solutions builds chiropractic websites that are ready for that moment, and keeps them ready.",
         pains: [
           "Pain does not keep office hours, but your booking does.",
           "New patients cannot tell what a first visit costs or includes.",

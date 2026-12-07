@@ -4,9 +4,9 @@ import BlogShell from "@/components/custom/BlogShell";
 import { WavesBackdrop, Panel } from "@/components/custom/surfaces";
 
 export const metadata: Metadata = {
-  title: "Search Optimization Pricing | Rashad Media",
+  title: "Search Optimization Pricing | Salaam Solutions",
   description:
-    "Search optimization pricing from Rashad Media: Web Presence Assessments, Google Business Profile setup, and an SEO + AEO setup sprint.",
+    "Search optimization pricing from Salaam Solutions: Web Presence Assessments, Google Business Profile setup, and an SEO + AEO setup sprint.",
   robots: { index: false, follow: false },
 };
 
@@ -50,7 +50,7 @@ export default function SearchOptimizationPricingPage() {
           ← All pricing
         </Link>
         <p className="mt-8 font-mono text-[11px] tracking-widest uppercase text-orange">
-          Rashad Media · Pricing · Search optimization
+          Salaam Solutions · Pricing · Search optimization
         </p>
         <h1 className="mt-3 font-display text-4xl font-bold leading-tight md:text-5xl">
           Search

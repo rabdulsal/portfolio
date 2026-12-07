@@ -4,13 +4,13 @@ import { WavesBackdrop, Panel } from "@/components/custom/surfaces";
 
 export const metadata: Metadata = {
   title: "Terms of Service | Rashad Salaam",
-  description: "The terms that govern use of this website and engagements with Rashad Media (Salaam Solutions LLC).",
+  description: "The terms that govern use of this website and engagements with Salaam Solutions LLC.",
 };
 
 const SECTIONS = [
   {
     title: "Who you are dealing with",
-    body: "This website is operated by Salaam Solutions LLC, doing business as Rashad Media, in the Philadelphia area. The services offered are web design and care, artificial intelligence consulting, and search optimization for small businesses.",
+    body: "This website is operated by Salaam Solutions LLC in the Philadelphia area. The services offered are web design and care, artificial intelligence consulting, and search optimization for small businesses.",
   },
   {
     title: "Discovery calls",

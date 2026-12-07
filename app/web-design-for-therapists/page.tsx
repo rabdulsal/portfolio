@@ -3,9 +3,9 @@ import IndustryPage from "@/components/custom/IndustryPage";
 import { INDUSTRY_FAQ_CORE, THERAPIST_FAQ } from "@/components/custom/faqs";
 
 export const metadata: Metadata = {
-  title: "Web Design & AI for Therapists | Rashad Media",
+  title: "Web Design & AI for Therapists | Salaam Solutions",
   description:
-    "Websites, online booking, and AI search visibility for therapy and counseling practices in the Philadelphia area. Built and cared for by Rashad Media.",
+    "Websites, online booking, and AI search visibility for therapy and counseling practices in the Philadelphia area. Built and cared for by Salaam Solutions.",
 };
 
 export default function Page() {
@@ -15,7 +15,7 @@ export default function Page() {
         industry: "Therapists",
         headline: "Your home on the web, not a directory listing.",
         intro:
-          "Many excellent therapists are invisible outside one directory profile they pay for monthly. Clients cannot book, cannot get a feel for you, and cannot find you anywhere else. Rashad Media builds therapy practice websites that are calm, clear, and yours.",
+          "Many excellent therapists are invisible outside one directory profile they pay for monthly. Clients cannot book, cannot get a feel for you, and cannot find you anywhere else. Salaam Solutions builds therapy practice websites that are calm, clear, and yours.",
         pains: [
           "Your whole practice lives on a paid directory profile you do not control.",
           "A client who is ready tonight cannot book, or even ask a question, until you reply days later.",

@@ -4,9 +4,9 @@ import BlogShell from "@/components/custom/BlogShell";
 import { WavesBackdrop, Panel } from "@/components/custom/surfaces";
 
 export const metadata: Metadata = {
-  title: "Web Design Pricing | Rashad Media",
+  title: "Web Design Pricing | Salaam Solutions",
   description:
-    "Web design pricing from Rashad Media: one-page sites, standard practice sites, rebuilds, and custom builds, priced plainly.",
+    "Web design pricing from Salaam Solutions: one-page sites, standard practice sites, rebuilds, and custom builds, priced plainly.",
   robots: { index: false, follow: false },
 };
 
@@ -52,7 +52,7 @@ export default function WebDesignPricingPage() {
           ← All pricing
         </Link>
         <p className="mt-8 font-mono text-[11px] tracking-widest uppercase text-orange">
-          Rashad Media · Pricing · Web design
+          Salaam Solutions · Pricing · Web design
         </p>
         <h1 className="mt-3 font-display text-4xl font-bold leading-tight md:text-5xl">
           Web

@@ -80,7 +80,7 @@ export default function AeoGuidePage() {
               style={serif}
               className="text-2xl md:text-3xl font-bold mt-4 mb-2"
             >
-              See what the AI says about you
+              See what AI says about you
             </h2>
             <p className="text-sm text-muted-foreground leading-relaxed mb-6">
               Type your company name. A live AI answers the same question your
@@ -104,21 +104,21 @@ export default function AeoGuidePage() {
               <div className="flex flex-col justify-center p-6 md:p-8 space-y-4 leading-relaxed text-foreground/85">
                 <p>
                   Customers stopped scrolling ten blue links. They ask ChatGPT,
-                  Gemini, or Google&apos;s AI Overview one question and take the
-                  answer. If your business is not in that answer, you do not
-                  exist for that customer.
+                  Claude, or Google's AI Overview one question, the go with the
+                  answer. If your business is not in that answer, you might as
+                  well not exist.
                 </p>
                 <p>
-                  Getting picked runs on a system: a complete profile, steady
-                  reviews, consistent citations, and a booking path that works
-                  in seconds. I run that system for local practices and service
-                  businesses.
+                  Being shown means running a tight ship, including ensuring
+                  accurate business info and other metadata relevant to
+                  appearing in results. I run that system for local offices and
+                  service businesses.
                 </p>
               </div>
               <ParallaxImage
                 bare
                 src="/images/aeo-ask-dentist-wide.jpg"
-                alt="A customer at a laptop, typing 'best dentist in Philadelphia' into an AI chat"
+                alt="A customer at a laptop, typing 'Best dentist in Philadelphia' into an AI chat"
                 className="min-h-80 border-t border-foreground/10 md:min-h-[420px] md:border-t-0 md:border-l"
               />
             </div>

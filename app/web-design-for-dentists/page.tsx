@@ -3,9 +3,9 @@ import IndustryPage from "@/components/custom/IndustryPage";
 import { INDUSTRY_FAQ_CORE, DENTIST_FAQ } from "@/components/custom/faqs";
 
 export const metadata: Metadata = {
-  title: "Web Design & AI for Dentists | Rashad Media",
+  title: "Web Design & AI for Dentists | Salaam Solutions",
   description:
-    "Websites, online booking, and AI search optimization for dental practices in the Philadelphia area. Built and cared for by Rashad Media.",
+    "Websites, online booking, and AI search optimization for dental practices in the Philadelphia area. Built and cared for by Salaam Solutions.",
 };
 
 export default function Page() {
@@ -15,7 +15,7 @@ export default function Page() {
         industry: "Dentists",
         headline: "A website booking patients while you work.",
         intro:
-          "Most new patients find you on Google, check you on their phone, and decide in under a minute. If booking means calling during office hours, many of them quietly choose the next practice. Rashad Media builds dental websites that close that gap, and keeps them running.",
+          "Most new patients find you on Google, check you on their phone, and decide in under a minute. If booking means calling during office hours, many of them quietly choose the next practice. Salaam Solutions builds dental websites that close that gap, and keeps them running.",
         pains: [
           "Patients want to book online. Most practices still make them call.",
           "Booking platforms charge you for patients who should have found you directly.",

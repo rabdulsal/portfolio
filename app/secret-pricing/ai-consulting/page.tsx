@@ -4,9 +4,9 @@ import BlogShell from "@/components/custom/BlogShell";
 import { WavesBackdrop, Panel, Card } from "@/components/custom/surfaces";
 
 export const metadata: Metadata = {
-  title: "AI Consulting Pricing | Rashad Media",
+  title: "AI Consulting Pricing | Salaam Solutions",
   description:
-    "AI consulting pricing from Rashad Media: workflow audits, fixed-scope workflow builds, and back-office bundles for local practices.",
+    "AI consulting pricing from Salaam Solutions: workflow audits, fixed-scope workflow builds, and back-office bundles for local practices.",
   robots: { index: false, follow: false },
 };
 
@@ -60,7 +60,7 @@ export default function AiConsultingPricingPage() {
           ← All pricing
         </Link>
         <p className="mt-8 font-mono text-[11px] tracking-widest uppercase text-orange">
-          Rashad Media · Pricing · AI consulting
+          Salaam Solutions · Pricing · AI consulting
         </p>
         <h1 className="mt-3 font-display text-4xl font-bold leading-tight md:text-5xl">
           AI

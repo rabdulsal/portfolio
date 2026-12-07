@@ -309,7 +309,7 @@ export default function PresencePage() {
                     Quick check
                   </p>
                   <h3 style={serif} className="mb-2 text-xl font-semibold">
-                    See what the AI says about you
+                    See what AI says about you
                   </h3>
                   <p className="mb-6 text-sm leading-relaxed text-muted-foreground">
                     Type your company name. A live AI answers the same question
@@ -427,7 +427,7 @@ export default function PresencePage() {
                   </p>
                   <div className="mt-6 flex items-center gap-1.5 rounded-full bg-[#3a1a2c] px-4 py-2.5 text-[#f5ead9] shadow-[inset_0_2px_8px_rgba(0,0,0,0.55),inset_0_-1px_0_rgba(255,255,255,0.07)]">
                     <span className="text-xs">
-                      best dentist in Philadelphia
+                      Best dentist in Philadelphia
                     </span>
                   </div>
                   <div className="mt-4 rounded-md bg-[#3a1a2c] p-3.5 shadow-[inset_0_2px_8px_rgba(0,0,0,0.55),inset_0_-1px_0_rgba(255,255,255,0.07)]">

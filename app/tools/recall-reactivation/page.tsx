@@ -17,7 +17,7 @@ import { Reveal, ParallaxImage } from "@/components/custom/PresenceFx";
 import FullPictureFix from "@/components/custom/FullPictureFix";
 
 export const metadata: Metadata = {
-  title: "Recall & Reactivation Calculator — Rashad Media",
+  title: "Recall & Reactivation Calculator — Salaam Solutions",
   description:
     "See how many of your patients or clients are due back and unbooked, and what bringing them back is worth to your practice.",
 };

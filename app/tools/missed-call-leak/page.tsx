@@ -18,7 +18,7 @@ import FullPictureFix from "@/components/custom/FullPictureFix";
 import MissedCallLeakCalculator from "./MissedCallLeakCalculator";
 
 export const metadata: Metadata = {
-  title: "Missed-Call Leak Calculator — Rashad Media",
+  title: "Missed-Call Leak Calculator — Salaam Solutions",
   description:
     "See what unanswered calls cost your practice each month. Run the free calculator, then get the full breakdown.",
 };
