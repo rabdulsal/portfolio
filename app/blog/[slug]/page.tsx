@@ -132,7 +132,7 @@ export default async function BlogPost({ params }: { params: { slug: string } })
           />
         ) : null}
 
-        <div className="mt-10 max-w-3xl">
+        <div className="mt-10">
           <Markdown source={post.body} />
         </div>
 

@@ -8,6 +8,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return [
     { url: `${SITE_URL}/` },
     { url: `${SITE_URL}/book` },
+    { url: `${SITE_URL}/advisory` },
     { url: `${SITE_URL}/aeo` },
     { url: `${SITE_URL}/services` },
     { url: `${SITE_URL}/web-design` },

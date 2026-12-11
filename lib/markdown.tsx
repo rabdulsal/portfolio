@@ -205,16 +205,16 @@ export function Markdown({ source }: { source: string }) {
             const id = slugifyHeading(b.text);
             const cls =
               b.level === 2
-                ? 'text-2xl md:text-3xl font-semibold mt-16 mb-5 scroll-mt-24'
+                ? 'text-2xl md:text-3xl font-semibold mt-16 mb-5 scroll-mt-24 max-w-3xl'
                 : b.level === 3
-                ? 'text-xl font-semibold mt-12 mb-4 scroll-mt-24'
-                : 'text-lg font-semibold mt-10 mb-3 scroll-mt-24';
+                ? 'text-xl font-semibold mt-12 mb-4 scroll-mt-24 max-w-3xl'
+                : 'text-lg font-semibold mt-10 mb-3 scroll-mt-24 max-w-3xl';
             const Tag = (`h${b.level}`) as 'h2' | 'h3' | 'h4';
             return <Tag key={k} id={id} style={serif} className={cls}>{renderInline(b.text, k)}</Tag>;
           }
           case 'p':
             return (
-              <p key={k} className="text-[17px] leading-8 text-foreground/85 my-6">
+              <p key={k} className="text-[17px] leading-8 text-foreground/85 my-6 max-w-3xl">
                 {renderLines(b.text, k)}
               </p>
             );
@@ -223,7 +223,7 @@ export function Markdown({ source }: { source: string }) {
             return (
               <Tag
                 key={k}
-                className={`my-6 pl-6 space-y-3 text-[17px] leading-8 text-foreground/85 ${
+                className={`my-6 max-w-3xl pl-6 space-y-3 text-[17px] leading-8 text-foreground/85 ${
                   b.ordered ? 'list-decimal' : 'list-disc'
                 } marker:text-orange`}
               >
@@ -246,7 +246,7 @@ export function Markdown({ source }: { source: string }) {
             return (
               <blockquote
                 key={k}
-                className="my-6 border-l-2 border-orange pl-5 italic text-foreground/80"
+                className="my-6 max-w-3xl border-l-2 border-orange pl-5 italic text-foreground/80"
               >
                 {renderLines(b.text, k)}
               </blockquote>

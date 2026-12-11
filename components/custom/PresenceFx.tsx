@@ -146,16 +146,20 @@ export function ScanBar() {
 export function BeamFrame({ children }: { children: ReactNode }) {
   const reduce = useReducedMotion();
   return (
-    <div className="relative overflow-hidden rounded-none">
-      <div aria-hidden="true" className="absolute inset-0 bg-foreground/10" />
-      {reduce ? null : (
-        <motion.div
-          aria-hidden="true"
-          className="absolute inset-[-150%] bg-[conic-gradient(from_0deg,transparent_0deg,transparent_260deg,rgba(249,115,22,0.55)_305deg,rgba(255,176,102,0.95)_335deg,transparent_360deg)]"
-          animate={{ rotate: 360 }}
-          transition={{ duration: 6, repeat: Infinity, ease: "linear" }}
-        />
-      )}
+    <div className="relative rounded-none">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 overflow-hidden"
+      >
+        <div className="absolute inset-0 bg-foreground/10" />
+        {reduce ? null : (
+          <motion.div
+            className="absolute inset-[-150%] bg-[conic-gradient(from_0deg,transparent_0deg,transparent_260deg,rgba(249,115,22,0.55)_305deg,rgba(255,176,102,0.95)_335deg,transparent_360deg)]"
+            animate={{ rotate: 360 }}
+            transition={{ duration: 6, repeat: Infinity, ease: "linear" }}
+          />
+        )}
+      </div>
       <div className="relative m-px bg-background p-6 md:p-8">{children}</div>
     </div>
   );

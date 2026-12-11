@@ -318,7 +318,7 @@ export default function PresencePage() {
                     Type your company name. A live AI answers the same question
                     your next customer asks it.
                   </p>
-                  <AeoDemo editorial />
+                  <AeoDemo />
                 </div>
               </div>
             </Card>

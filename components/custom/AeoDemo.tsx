@@ -13,7 +13,7 @@ import { Notice } from "@/components/custom/surfaces";
 
 type Phase = "idle" | "running" | "teaser" | "unlocking" | "sent";
 
-export default function AeoDemo({ editorial = false }: { editorial?: boolean }) {
+export default function AeoDemo() {
   const [company, setCompany] = useState("");
   const [city, setCity] = useState("");
   const [website, setWebsite] = useState("");
@@ -26,22 +26,6 @@ export default function AeoDemo({ editorial = false }: { editorial?: boolean }) 
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
-
-  // Editorial variant (used on /presence): sharp square fields and
-  // buttons in the Specimen A house style. Default keeps the shared
-  // rounded classes from fields.ts, so /aeo is unchanged.
-  const eInput = editorial
-    ? "w-full px-3 py-2.5 rounded-none bg-foreground/5 border border-foreground/15 text-foreground placeholder:text-muted-foreground/60 focus:outline-none focus:ring-2 focus:ring-orange/60 focus:border-orange/60"
-    : inputCls;
-  const eHeroInput = editorial
-    ? "w-full px-5 py-4 rounded-none bg-foreground/5 border border-foreground/15 text-lg text-foreground placeholder:text-muted-foreground/60 focus:outline-none focus:ring-2 focus:ring-orange/60 focus:border-orange/60"
-    : heroInputCls;
-  const eBtn = editorial
-    ? "w-full py-3 rounded-none bg-primary text-primary-foreground font-mono text-sm tracking-widest uppercase hover:opacity-85 transition-opacity disabled:opacity-40 disabled:cursor-not-allowed"
-    : buttonCls;
-  const eHeroBtn = editorial
-    ? "w-full py-4 rounded-none bg-primary text-primary-foreground font-mono text-base tracking-widest uppercase hover:opacity-85 transition-opacity disabled:opacity-40 disabled:cursor-not-allowed"
-    : heroBtnCls;
 
   const canRun = company.trim().length > 1 && phase !== "running";
   const canUnlock =
@@ -126,7 +110,7 @@ export default function AeoDemo({ editorial = false }: { editorial?: boolean }) 
   if (phase === "teaser" || phase === "unlocking") {
     return (
       <div>
-        <div className={`${editorial ? "rounded-none" : "rounded-lg"} border border-foreground/10 bg-foreground/5 p-5 mb-5`}>
+        <div className="rounded-none border border-foreground/10 bg-foreground/5 p-5 mb-5">
           <p className="font-mono text-[11px] text-orange tracking-widest uppercase mb-2">
             Perplexity · {askedOn}
           </p>
@@ -150,7 +134,7 @@ export default function AeoDemo({ editorial = false }: { editorial?: boolean }) 
               required
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className={eInput}
+              className={inputCls}
               placeholder="Your name"
             />
           </div>
@@ -164,7 +148,7 @@ export default function AeoDemo({ editorial = false }: { editorial?: boolean }) 
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className={eInput}
+              className={inputCls}
               placeholder="you@yourbusiness.com"
             />
           </div>
@@ -177,12 +161,12 @@ export default function AeoDemo({ editorial = false }: { editorial?: boolean }) 
               type="tel"
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
-              className={eInput}
+              className={inputCls}
               placeholder="Business phone"
             />
           </div>
           {errorMsg && <p className="text-sm text-red-400">{errorMsg}</p>}
-          <button type="submit" disabled={!canUnlock} className={eBtn}>
+          <button type="submit" disabled={!canUnlock} className={buttonCls}>
             {phase === "unlocking" ? "Sending..." : "Email me the full report"}
           </button>
         </form>
@@ -206,7 +190,7 @@ export default function AeoDemo({ editorial = false }: { editorial?: boolean }) 
             required
             value={company}
             onChange={(e) => setCompany(e.target.value)}
-            className={eHeroInput}
+            className={heroInputCls}
             placeholder="Your business name"
           />
         </div>
@@ -219,7 +203,7 @@ export default function AeoDemo({ editorial = false }: { editorial?: boolean }) 
             type="text"
             value={city}
             onChange={(e) => setCity(e.target.value)}
-            className={eHeroInput}
+            className={heroInputCls}
             placeholder="City and state"
           />
         </div>
@@ -238,7 +222,7 @@ export default function AeoDemo({ editorial = false }: { editorial?: boolean }) 
         </label>
       </div>
       {errorMsg && <p className="text-sm text-red-400">{errorMsg}</p>}
-      <button type="submit" disabled={!canRun} className={eHeroBtn}>
+      <button type="submit" disabled={!canRun} className={heroBtnCls}>
         {phase === "running" ? "Asking the AI..." : "Ask the AI"}
       </button>
       {phase === "running" && (

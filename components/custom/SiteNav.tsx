@@ -6,8 +6,7 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { useTheme } from "next-themes";
 import { ThemeToggle } from "@/components/theme-toggle";
 
-const LOGO =
-  "https://res.cloudinary.com/djhqucpvr/image/upload/v1744870439/qy3rpcppyfp6cs4nwv52.png";
+const LOGO = "/images/rs-insignia-light.png";
 
 // One nav for the whole site. Section links point at the homepage anchors
 // so they work from every page, not just the homepage.
