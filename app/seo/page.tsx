@@ -74,14 +74,17 @@ export default function SeoPage() {
       <main className="relative z-10 mx-auto max-w-6xl px-6 pt-12 pb-20">
         <Reveal>
           <Eyebrow>Services · Search optimization</Eyebrow>
-          <h1 style={serif} className="mt-4 max-w-3xl text-4xl font-bold leading-tight md:text-5xl">
+          <h1
+            style={serif}
+            className="mt-4 max-w-3xl text-4xl font-bold leading-tight md:text-5xl"
+          >
             Get <span className="text-orange italic">found</span> on Google.
           </h1>
           <p className="mt-5 max-w-2xl leading-relaxed text-muted-foreground">
-            When someone nearby needs a dentist, a lawyer, a therapist,
-            they search. Google shows a map, a few names, and their
-            reviews. Search optimization is the work that puts your name
-            in that row — and keeps it there.
+            When someone nearby needs a dentist, a lawyer, a therapist, they
+            search. Google shows a map, a few names, and their reviews. Search
+            optimization is the work that puts your name in that row — and keeps
+            it there.
           </p>
         </Reveal>
         <div className="mt-10">
@@ -98,11 +101,18 @@ export default function SeoPage() {
                   className={`aspect-[4/3] ${i % 2 === 1 ? "md:order-2" : ""}`}
                 />
                 <div>
-                  <p className="font-mono text-xs tracking-widest text-orange">{row.n}</p>
-                  <h2 style={serif} className="mt-3 text-2xl font-bold md:text-3xl">
+                  <p className="font-mono text-xs tracking-widest text-orange">
+                    {row.n}
+                  </p>
+                  <h2
+                    style={serif}
+                    className="mt-3 text-2xl font-bold md:text-3xl"
+                  >
                     {row.title}
                   </h2>
-                  <p className="mt-3 leading-relaxed text-muted-foreground">{row.body}</p>
+                  <p className="mt-3 leading-relaxed text-muted-foreground">
+                    {row.body}
+                  </p>
                 </div>
               </div>
             </Reveal>
@@ -116,15 +126,15 @@ export default function SeoPage() {
               Your standing is part of the assessment.
             </h2>
             <p className="mt-3 max-w-2xl leading-relaxed text-muted-foreground">
-              The free Web Presence Assessment includes your local
-              standing: how you show up on Google and in AI answers,
-              against the practices your customers also find. One report,
-              and you know what to fix first.
+              The free Web Presence Assessment includes your local standing: how
+              you show up on Google and in AI answers, against the practices
+              your customers also find. One report, and you know what to fix
+              first.
             </p>
-            <p className="mt-4 text-sm text-muted-foreground">
+            {/* <p className="mt-4 text-sm text-muted-foreground">
               Google profile setup or fix from $495. SEO and AEO setup
               sprint from $1,500.
-            </p>
+            </p> */}
             <Link
               href="/book"
               className="mt-6 inline-block rounded-none bg-orange px-6 py-3 font-mono text-xs font-bold tracking-widest text-white uppercase transition-opacity hover:opacity-85"
@@ -137,7 +147,10 @@ export default function SeoPage() {
         <Reveal>
           <div className="mt-16">
             <Eyebrow>Questions</Eyebrow>
-            <h2 style={serif} className="mt-4 mb-8 text-3xl font-bold md:text-4xl">
+            <h2
+              style={serif}
+              className="mt-4 mb-8 text-3xl font-bold md:text-4xl"
+            >
               Asked, answered.
             </h2>
             <FaqAccordion items={SEO_FAQS} />
@@ -147,7 +160,10 @@ export default function SeoPage() {
         <Reveal>
           <p className="mt-14 font-mono text-xs tracking-widest text-muted-foreground uppercase">
             The other services:{" "}
-            <Link href="/web-design" className="text-orange hover:text-foreground">
+            <Link
+              href="/web-design"
+              className="text-orange hover:text-foreground"
+            >
               Web design
             </Link>{" "}
             ·{" "}
@@ -155,7 +171,10 @@ export default function SeoPage() {
               AI answers
             </Link>{" "}
             ·{" "}
-            <Link href="/services" className="text-orange hover:text-foreground">
+            <Link
+              href="/services"
+              className="text-orange hover:text-foreground"
+            >
               All services
             </Link>
           </p>
@@ -167,8 +186,8 @@ export default function SeoPage() {
               Start with the check.
             </h2>
             <p className="mx-auto mb-8 max-w-xl text-sm leading-relaxed text-muted-foreground md:text-base">
-              Thirty minutes, free, and you leave with the findings whether
-              we work together or not.
+              Thirty minutes, free, and you leave with the findings whether we
+              work together or not.
             </p>
             <Link
               href="/book"

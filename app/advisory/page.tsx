@@ -6,7 +6,7 @@ import AdvisoryForm from "@/components/AdvisoryForm";
 import { WavesBackdrop, Panel } from "@/components/custom/surfaces";
 import FaqAccordion from "@/components/custom/FaqAccordion";
 import type { FaqItem } from "@/components/custom/faqs";
-import { Reveal, ScanBar } from "@/components/custom/PresenceFx";
+import { Reveal, ScanBar, ParallaxImage } from "@/components/custom/PresenceFx";
 
 export const metadata: Metadata = {
   title: "30-Minute Advisory Session | Rashad Salaam",
@@ -40,16 +40,22 @@ function Eyebrow({ n, children }: { n?: string; children: ReactNode }) {
 const STEPS = [
   {
     n: "1",
+    img: "/images/advisory-step-1.jpg",
+    alt: "A frosted-glass calendar with one day marked in orange beside a clock",
     title: "Book your time",
     body: "The short form below asks what the problem is, so the clock starts working, not warming up. I reply with a payment link and a scheduling link. Your slot is confirmed when payment lands.",
   },
   {
     n: "2",
+    img: "/images/advisory-step-2.jpg",
+    alt: "Two frosted-glass speech bubbles, one dotted orange, one dotted teal",
     title: "We talk for 30 minutes",
     body: "One problem, worked properly. You get a direct answer, the reasoning behind it, and a first step you can take the same day.",
   },
   {
     n: "3",
+    img: "/images/advisory-step-3.jpg",
+    alt: "A frosted-glass page with written lines and a teal pen beside it",
     title: "You get the recap in writing",
     body: "A short summary lands in your inbox after the call: what we decided, why, and the first step. Yours to keep, whether or not we ever work together.",
   },
@@ -129,10 +135,10 @@ export default function AdvisoryPage() {
               Three slots a week. When they are gone, the week is closed.
             </p>
               </div>
-              <img
+              <ParallaxImage
                 src="/images/advisory-hero.jpg"
                 alt="A tangled knot of thread resolving into one straight line"
-                className="w-full rounded-none border border-foreground/10 object-cover"
+                className="aspect-[4/3] w-full"
               />
             </div>
           </Panel>
@@ -175,25 +181,34 @@ export default function AdvisoryPage() {
             >
               How it <span className="text-orange italic">works.</span>
             </h2>
-            <div className="mt-10 grid gap-10 md:grid-cols-3 md:gap-8">
-              {STEPS.map((step) => (
-                <div key={step.n}>
-                  <p
-                    style={serif}
-                    className="text-4xl font-semibold text-orange md:text-5xl"
-                  >
-                    {step.n}
-                  </p>
-                  <h3
-                    style={serif}
-                    className="mt-3 text-2xl font-semibold"
-                  >
-                    {step.title}
-                  </h3>
-                  <p className="mt-3 leading-relaxed text-muted-foreground">
-                    {step.body}
-                  </p>
-                </div>
+            <div className="mt-10 space-y-12 md:space-y-16">
+              {STEPS.map((step, i) => (
+                <Reveal key={step.n}>
+                  <div className="grid items-center gap-8 md:grid-cols-2 md:gap-14">
+                    <ParallaxImage
+                      src={step.img}
+                      alt={step.alt}
+                      className={`aspect-[4/3] ${i % 2 === 1 ? "md:order-2" : ""}`}
+                    />
+                    <div>
+                      <p
+                        style={serif}
+                        className="text-4xl font-semibold text-orange md:text-5xl"
+                      >
+                        {step.n}
+                      </p>
+                      <h3
+                        style={serif}
+                        className="mt-3 text-2xl font-semibold md:text-3xl"
+                      >
+                        {step.title}
+                      </h3>
+                      <p className="mt-3 leading-relaxed text-muted-foreground">
+                        {step.body}
+                      </p>
+                    </div>
+                  </div>
+                </Reveal>
               ))}
             </div>
           </section>
