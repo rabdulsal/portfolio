@@ -12,9 +12,13 @@ const playfair = Playfair_Display({
 });
 const serif = { fontFamily: `${playfair.style.fontFamily}, Georgia, serif` };
 
-// Sheet-driven posts: re-check the sheet every 5 minutes so a status flip
-// in the sheet goes live without a deploy.
-export const revalidate = 300;
+// Sheet-driven posts: render per request so a status flip in the sheet
+// goes live without a deploy. ISR revalidation on this route served a
+// stale prerender on Netlify (2026-12-14: the Dec 14 post reached the
+// homepage and its own page but never the index). The sheet fetch inside
+// lib/blog.ts keeps its own 5-minute cache, so per-request rendering
+// stays cheap.
+export const dynamic = 'force-dynamic';
 
 export async function generateMetadata(): Promise<Metadata> {
   const hasPosts = (await getAllPosts()).length > 0;
