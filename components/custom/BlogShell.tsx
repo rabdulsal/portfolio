@@ -12,6 +12,7 @@ const SOCIALS = [
 const SITE_LINKS = [
   { label: 'About', href: '/#contact' },
   { label: 'Book', href: '/book' },
+  { label: 'Advisory', href: '/advisory' },
   { label: 'Blog', href: '/blog/' },
   { label: 'AI Visibility Check', href: '/aeo' },
 ];

@@ -221,7 +221,7 @@ export default function BookPage() {
           </section>
         </Reveal>
 
-        <div className="mt-12">
+        <div id="book" className="mt-12 scroll-mt-24">
           <Eyebrow n="03">Book the call</Eyebrow>
         </div>
         <Reveal>
